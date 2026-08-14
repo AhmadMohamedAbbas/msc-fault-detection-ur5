@@ -1,0 +1,2 @@
+rmse,mae,test_samples,test_fault_type
+0.2450784067426527,0.21460534632205963,155,drift

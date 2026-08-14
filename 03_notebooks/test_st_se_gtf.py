@@ -1,0 +1,377 @@
+#!/usr/bin/env python3
+"""
+test_st_se_gtf.py
+Full ST-SE-GTF architecture test with:
+1. Proper Residual TCN with exponential dilations (1,2,4)
+2. Squeeze-Excitation (SE) channel attention
+3. Full 144-feature fusion stream (not just 30)
+4. Gated fusion mechanism
+5. Focal Loss for class imbalance
+Ahmad Mohamed Abbas – MSc Fault Detection Project 2026
+"""
+
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+import numpy as np
+import pandas as pd
+from torch.utils.data import TensorDataset, DataLoader
+from sklearn.metrics import f1_score, accuracy_score
+from sklearn.utils.class_weight import compute_class_weight
+import joblib
+import os
+import warnings
+warnings.filterwarnings("ignore")
+
+# ------------------------------------------------------------
+# 1. CONFIGURATION
+# ------------------------------------------------------------
+PROJECT_ROOT = os.path.expanduser("~/Projects/msc-fault-detection-ur5")
+SEQ_PATH = os.path.join(PROJECT_ROOT, "02_data/combined/ml_ready/sequences_30ch_125t_corrected.npz")
+SPLIT_PATH = os.path.join(PROJECT_ROOT, "02_data/combined/ml_ready/split_A_grouped_corrected.npz")
+LABEL_MAP_PATH = os.path.join(PROJECT_ROOT, "04_models/cnn_lstm_label_map_corrected.joblib")
+
+DEVICE = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
+print(f"Using device: {DEVICE}")
+
+# ------------------------------------------------------------
+# 2. DATA LOADING
+# ------------------------------------------------------------
+print("Loading data...")
+seq_data = np.load(SEQ_PATH, allow_pickle=True)
+X_seq_all = seq_data['X_seq']
+split_a = np.load(SPLIT_PATH, allow_pickle=True)
+label_map = joblib.load(LABEL_MAP_PATH)
+inv_map = {v: k for k, v in label_map.items()}
+
+X_seq_train = X_seq_all[split_a['idx_train']]
+X_seq_val   = X_seq_all[split_a['idx_val']]
+X_seq_test  = X_seq_all[split_a['idx_test']]
+
+# Full feature matrix (144 features)
+X_fus_train_full = split_a['X_train']
+X_fus_val_full   = split_a['X_val']
+X_fus_test_full  = split_a['X_test']
+
+# TE feature slice (columns 96:126)
+te_start, te_end = 96, 126
+
+y_train = split_a['y_train']
+y_val   = split_a['y_val']
+y_test  = split_a['y_test']
+
+print(f"Train: {len(X_seq_train)}, Val: {len(X_seq_val)}, Test: {len(X_seq_test)}")
+print(f"Full features: {X_fus_train_full.shape[1]}, TE features: {te_end - te_start}")
+
+# ------------------------------------------------------------
+# 3. MODEL DEFINITIONS (same as before)
+# ------------------------------------------------------------
+
+# ---------- 3a. Statistical Pooling ----------
+class StatisticalPooling(nn.Module):
+    def __init__(self):
+        super().__init__()
+    def forward(self, x):
+        mean = torch.mean(x, dim=2)
+        std = torch.std(x, dim=2)
+        max_val = torch.max(x, dim=2)[0]
+        rms = torch.sqrt(torch.mean(x**2, dim=2) + 1e-8)
+        return torch.cat([mean, std, max_val, rms], dim=1)
+
+# ---------- 3b. Squeeze-Excitation Block ----------
+class SEBlock1D(nn.Module):
+    def __init__(self, channels, reduction=8):
+        super().__init__()
+        self.avg_pool = nn.AdaptiveAvgPool1d(1)
+        self.fc = nn.Sequential(
+            nn.Linear(channels, channels // reduction, bias=False),
+            nn.ReLU(inplace=True),
+            nn.Linear(channels // reduction, channels, bias=False),
+            nn.Sigmoid()
+        )
+    def forward(self, x):
+        b, c, _ = x.size()
+        y = self.avg_pool(x).view(b, c)
+        y = self.fc(y).view(b, c, 1)
+        return x * y.expand_as(x)
+
+# ---------- 3c. Residual TCN Block ----------
+class ResidualTCNBlock(nn.Module):
+    def __init__(self, in_ch, out_ch, kernel_size, dilation):
+        super().__init__()
+        padding = (kernel_size - 1) * dilation
+        self.conv1 = nn.Conv1d(in_ch, out_ch, kernel_size, padding=padding, dilation=dilation)
+        self.bn1 = nn.BatchNorm1d(out_ch)
+        self.conv2 = nn.Conv1d(out_ch, out_ch, kernel_size, padding=padding, dilation=dilation)
+        self.bn2 = nn.BatchNorm1d(out_ch)
+        self.relu = nn.ReLU()
+        self.downsample = nn.Conv1d(in_ch, out_ch, 1) if in_ch != out_ch else None
+        self.crop = padding // 2
+
+    def forward(self, x):
+        res = x if self.downsample is None else self.downsample(x)
+        out = self.relu(self.bn1(self.conv1(x)))
+        out = self.bn2(self.conv2(out))
+        out = out[:, :, self.crop:res.size(2) + self.crop]
+        return self.relu(out + res)
+
+# ---------- 3d. ST-SE-GTF (Full Architecture) ----------
+class ST_SE_GTF(nn.Module):
+    def __init__(self, n_channels=30, n_fusion_features=144, n_classes=5):
+        super().__init__()
+        self.tcn = nn.Sequential(
+            ResidualTCNBlock(n_channels, 64, kernel_size=7, dilation=1),
+            ResidualTCNBlock(64, 128, kernel_size=5, dilation=2),
+            ResidualTCNBlock(128, 128, kernel_size=3, dilation=4)
+        )
+        self.se_block = SEBlock1D(128, reduction=8)
+        self.stat_pool = StatisticalPooling()
+        self.temp_proj = nn.Sequential(
+            nn.Linear(128 * 4, 256),
+            nn.LayerNorm(256),
+            nn.ReLU(),
+            nn.Dropout(0.2)
+        )
+        self.tabular = nn.Sequential(
+            nn.Linear(n_fusion_features, 128),
+            nn.LayerNorm(128),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(128, 256),
+            nn.LayerNorm(256),
+            nn.ReLU()
+        )
+        self.gate = nn.Sequential(
+            nn.Linear(256 + 256, 256),
+            nn.Sigmoid()
+        )
+        self.classifier = nn.Sequential(
+            nn.Linear(256, 64),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(64, n_classes)
+        )
+
+    def forward(self, x_seq, x_fusion):
+        x = x_seq.permute(0, 2, 1)
+        tcn_out = self.tcn(x)
+        tcn_out = self.se_block(tcn_out)
+        stat_feats = self.stat_pool(tcn_out)
+        temp_proj = self.temp_proj(stat_feats)
+        tab_proj = self.tabular(x_fusion)
+        concat = torch.cat([temp_proj, tab_proj], dim=1)
+        g = self.gate(concat)
+        fused = g * temp_proj + (1 - g) * tab_proj
+        return self.classifier(fused)
+
+# ---------- 3e. Baseline (with configurable fusion dim) ----------
+class CNNLSTMFusion(nn.Module):
+    def __init__(self, n_channels=30, n_fusion_features=30, n_classes=5,
+                 lstm_hidden=128, lstm_dropout=0.3):
+        super().__init__()
+        self.conv1 = nn.Conv1d(n_channels, 32, kernel_size=5, padding=2)
+        self.pool1 = nn.MaxPool1d(2)
+        self.conv2 = nn.Conv1d(32, 64, kernel_size=3, padding=1)
+        self.pool2 = nn.MaxPool1d(2)
+        self.relu = nn.ReLU()
+        self.lstm = nn.LSTM(64, lstm_hidden, batch_first=True, dropout=lstm_dropout, num_layers=1)
+        self.fusion_proj = nn.Linear(n_fusion_features, 32)
+        self.classifier = nn.Sequential(
+            nn.Linear(lstm_hidden + 32, 64),
+            nn.ReLU(),
+            nn.Dropout(0.3),
+            nn.Linear(64, n_classes)
+        )
+    def forward(self, x_seq, x_fusion):
+        x = x_seq.permute(0, 2, 1)
+        x = self.relu(self.conv1(x))
+        x = self.pool1(x)
+        x = self.relu(self.conv2(x))
+        x = self.pool2(x)
+        x = x.permute(0, 2, 1)
+        _, (h_n, _) = self.lstm(x)
+        lstm_out = h_n[-1]
+        fusion_out = self.relu(self.fusion_proj(x_fusion))
+        combined = torch.cat([lstm_out, fusion_out], dim=1)
+        return self.classifier(combined)
+
+# ---------- 3f. Focal Loss ----------
+class FocalLoss(nn.Module):
+    def __init__(self, alpha=None, gamma=2.0):
+        super().__init__()
+        self.alpha = alpha
+        self.gamma = gamma
+    def forward(self, inputs, targets):
+        ce_loss = F.cross_entropy(inputs, targets, reduction='none', weight=self.alpha)
+        pt = torch.exp(-ce_loss)
+        loss = ((1 - pt) ** self.gamma) * ce_loss
+        return loss.mean()
+
+# ------------------------------------------------------------
+# 4. TRAINING AND EVALUATION FUNCTIONS
+# ------------------------------------------------------------
+def make_loaders(X_seq, X_fus, y, batch_size=64, shuffle=True):
+    y_idx = torch.tensor([label_map[l] for l in y], dtype=torch.long)
+    ds = TensorDataset(
+        torch.tensor(X_seq, dtype=torch.float32),
+        torch.tensor(X_fus, dtype=torch.float32),
+        y_idx
+    )
+    return DataLoader(ds, batch_size=batch_size, shuffle=shuffle)
+
+def train_model(model, train_loader, val_loader, criterion, optimizer, epochs=50, patience=15):
+    best_val_f1 = 0.0
+    best_state = None
+    counter = 0
+    for epoch in range(epochs):
+        model.train()
+        train_loss = 0.0
+        for seq, fus, y in train_loader:
+            seq, fus, y = seq.to(DEVICE), fus.to(DEVICE), y.to(DEVICE)
+            optimizer.zero_grad()
+            out = model(seq, fus)
+            loss = criterion(out, y)
+            loss.backward()
+            optimizer.step()
+            train_loss += loss.item()
+
+        model.eval()
+        val_loss = 0.0
+        all_preds, all_labels = [], []
+        with torch.no_grad():
+            for seq, fus, y in val_loader:
+                seq, fus, y = seq.to(DEVICE), fus.to(DEVICE), y.to(DEVICE)
+                out = model(seq, fus)
+                loss = criterion(out, y)
+                val_loss += loss.item()
+                preds = out.argmax(1).cpu().numpy()
+                all_preds.extend(preds)
+                all_labels.extend(y.cpu().numpy())
+
+        val_f1 = f1_score(all_labels, all_preds, average='macro')
+        if val_f1 > best_val_f1:
+            best_val_f1 = val_f1
+            best_state = model.state_dict().copy()
+            counter = 0
+        else:
+            counter += 1
+            if counter >= patience:
+                break
+
+        if (epoch+1) % 10 == 0 or epoch == 0:
+            print(f"Epoch {epoch+1}: train_loss={train_loss/len(train_loader):.4f}, val_loss={val_loss/len(val_loader):.4f}, val_f1={val_f1:.4f}")
+
+    model.load_state_dict(best_state)
+    return model, best_val_f1
+
+def evaluate(model, test_loader):
+    model.eval()
+    all_preds, all_labels = [], []
+    with torch.no_grad():
+        for seq, fus, y in test_loader:
+            seq, fus = seq.to(DEVICE), fus.to(DEVICE)
+            out = model(seq, fus)
+            preds = out.argmax(1).cpu().numpy()
+            all_preds.extend(preds)
+            all_labels.extend(y.numpy())
+    pred_labels = [inv_map[p] for p in all_preds]
+    true_labels = [inv_map[l] for l in all_labels]
+    macro_f1 = f1_score(true_labels, pred_labels, average='macro')
+    acc = accuracy_score(true_labels, pred_labels)
+    return macro_f1, acc
+
+# ------------------------------------------------------------
+# 5. RUN EXPERIMENT
+# ------------------------------------------------------------
+print("\n" + "="*70)
+print("ST-SE-GTF FULL ARCHITECTURE TEST")
+print("="*70)
+
+# Class weights for Focal Loss
+classes = np.unique(y_train)
+class_weights = compute_class_weight('balanced', classes=classes, y=y_train)
+alpha = torch.FloatTensor(class_weights).to(DEVICE)
+
+# --- Configurations ---
+configs = [
+    {
+        "name": "Baseline (LSTM+Fusion, 30 TE features)",
+        "model_class": CNNLSTMFusion,
+        "fusion_dim": 30,
+        "feature_slice": slice(te_start, te_end)  # 30 TE features
+    },
+    {
+        "name": "ST-SE-GTF (TCN+SE+StatPool, 144 features)",
+        "model_class": ST_SE_GTF,
+        "fusion_dim": 144,
+        "feature_slice": slice(0, 144)  # all features
+    },
+]
+
+results = []
+
+for cfg in configs:
+    print(f"\n{'='*50}")
+    print(f"Testing: {cfg['name']}")
+    print('='*50)
+
+    # Slice features according to config
+    X_fus_train = X_fus_train_full[:, cfg['feature_slice']]
+    X_fus_val   = X_fus_val_full[:, cfg['feature_slice']]
+    X_fus_test  = X_fus_test_full[:, cfg['feature_slice']]
+
+    print(f"   Fusion features: {X_fus_train.shape[1]}")
+
+    # Create loaders
+    train_loader = make_loaders(X_seq_train, X_fus_train, y_train, batch_size=64, shuffle=True)
+    val_loader   = make_loaders(X_seq_val, X_fus_val, y_val, batch_size=64, shuffle=False)
+    test_loader  = make_loaders(X_seq_test, X_fus_test, y_test, batch_size=128, shuffle=False)
+
+    # Initialize model
+    if cfg['model_class'] == CNNLSTMFusion:
+        model = cfg['model_class'](
+            n_channels=30,
+            n_fusion_features=cfg['fusion_dim'],
+            n_classes=5
+        ).to(DEVICE)
+    else:
+        model = cfg['model_class'](
+            n_channels=30,
+            n_fusion_features=cfg['fusion_dim'],
+            n_classes=5
+        ).to(DEVICE)
+
+    print(f"   Parameters: {sum(p.numel() for p in model.parameters()):,}")
+
+    criterion = FocalLoss(alpha=alpha, gamma=2.0)
+    optimizer = torch.optim.AdamW(model.parameters(), lr=1e-3, weight_decay=1e-4)
+
+    model, best_val_f1 = train_model(model, train_loader, val_loader, criterion, optimizer, epochs=50)
+
+    test_f1, test_acc = evaluate(model, test_loader)
+    print(f"Test Macro F1: {test_f1:.4f}, Test Accuracy: {test_acc:.4f}")
+
+    results.append({
+        "Model": cfg['name'],
+        "Fusion Dim": cfg['fusion_dim'],
+        "Val F1": best_val_f1,
+        "Test F1": test_f1,
+        "Test Acc": test_acc
+    })
+
+# ------------------------------------------------------------
+# 6. SUMMARY
+# ------------------------------------------------------------
+print("\n" + "="*70)
+print("SUMMARY")
+print("="*70)
+df = pd.DataFrame(results)
+print(df.to_string(index=False))
+
+out_path = os.path.join(PROJECT_ROOT, "05_results/st_se_gtf_test_results.csv")
+df.to_csv(out_path, index=False)
+print(f"\nResults saved to: {out_path}")
+
+print("\n" + "="*70)
+print("TEST COMPLETE")
+print("="*70)

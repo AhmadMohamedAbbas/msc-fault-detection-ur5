@@ -1,0 +1,6 @@
+Optimal thresholds per class:
+   contact: 0.4467
+   drift: 0.9810
+   friction: 0.3400
+   none: 0.1519
+   payload: 0.0795

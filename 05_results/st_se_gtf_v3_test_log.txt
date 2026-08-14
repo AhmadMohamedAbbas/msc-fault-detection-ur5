@@ -1,0 +1,46 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Full features: 144, TE features: 30
+
+======================================================================
+ST-SE-GTF v3 FULL ARCHITECTURE TEST
+(GRN + Temporal Attention + Cosine Annealing)
+======================================================================
+
+==================================================
+Testing: Baseline (LSTM+Fusion, 30 TE features)
+==================================================
+   Fusion features: 30
+   Parameters: 121,989
+Epoch 1: train_loss=0.3803, val_loss=0.3374, val_f1=0.5903, lr=0.000999
+Epoch 10: train_loss=0.2538, val_loss=0.2589, val_f1=0.7150, lr=0.000905
+Epoch 20: train_loss=0.2401, val_loss=0.2465, val_f1=0.7558, lr=0.000655
+Epoch 30: train_loss=0.2331, val_loss=0.2410, val_f1=0.7621, lr=0.000345
+Epoch 40: train_loss=0.2264, val_loss=0.2429, val_f1=0.7623, lr=0.000095
+Epoch 50: train_loss=0.2153, val_loss=0.2330, val_f1=0.7649, lr=0.000000
+Test Macro F1: 0.7853, Test Accuracy: 0.8671
+
+==================================================
+Testing: ST-SE-GTF v3 (TCN+Attn+GRN, 144 features)
+==================================================
+   Fusion features: 144
+   Parameters: 1,334,469
+Epoch 1: train_loss=0.3098, val_loss=0.2903, val_f1=0.6847, lr=0.000999
+Epoch 10: train_loss=0.2421, val_loss=0.2488, val_f1=0.7557, lr=0.000905
+Epoch 20: train_loss=0.2107, val_loss=0.3998, val_f1=0.7412, lr=0.000655
+Epoch 30: train_loss=0.2019, val_loss=0.6248, val_f1=0.7455, lr=0.000345
+Test Macro F1: 0.7861, Test Accuracy: 0.8644
+
+======================================================================
+SUMMARY
+======================================================================
+                                    Model  Fusion Dim   Val F1  Test F1  Test Acc
+   Baseline (LSTM+Fusion, 30 TE features)          30 0.767495 0.785340  0.867054
+ST-SE-GTF v3 (TCN+Attn+GRN, 144 features)         144 0.775305 0.786061  0.864360
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/st_se_gtf_v3_test_results.csv
+
+======================================================================
+TEST COMPLETE
+======================================================================

@@ -1,0 +1,7 @@
+{
+  "speed_pct": 50,
+  "home_dwell_s": 4.465,
+  "motion_time_s": 20.151,
+  "full_cycle_s": 24.616,
+  "formula_cycle_s": 29.535
+}

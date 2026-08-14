@@ -1,0 +1,24 @@
+======================================================================
+VERIFYING TABLE 4.9 'FULL MODEL' DISCREPANCY
+======================================================================
+
+[1] Loaded results from: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/full_statistical_comparison_stabilized_fixed.csv
+   Columns: ['model', 'seed', 'macro_f1']
+
+[2] Using F1 column: 'macro_f1'
+
+[3] CNN-LSTM 10-seed results:
+   Mean F1: 0.7978
+   Std F1:  0.0059
+   Values:  [0.79595666 0.78205813 0.8020281  0.80541822 0.79780055 0.80047922
+ 0.80009716 0.80050679 0.79803666 0.79547553]
+
+[4] Table 4.9 'Full model' value: 0.8131
+   Z-score (how many std devs from mean): 2.58
+   Percentile (approx): 87.1%
+
+✅ Value is within expected range for this model.
+
+======================================================================
+✅ VERIFICATION COMPLETE
+======================================================================

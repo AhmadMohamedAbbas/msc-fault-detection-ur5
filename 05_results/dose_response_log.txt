@@ -1,0 +1,58 @@
+======================================================================
+CORRECTION STRENGTH DOSE-RESPONSE
+======================================================================
+
+[1] Loading raw and corrected feature matrices...
+   Raw data rows:      164821
+   Corrected data rows: 164821
+   ✅ Row counts match!
+   Total features: 144
+   Effort features (blended): 48
+   Non-effort features (unchanged): 96
+
+   Simulation (train): 86934 windows
+   Real (test):        50055 windows
+   Classes: ['drift', 'none', 'payload']
+
+[2] Running transfer experiments at each blend strength...
+
+   Alpha = 0.00:
+      Transfer F1: 0.3559
+
+   Alpha = 0.25:
+      Transfer F1: 0.3776
+
+   Alpha = 0.50:
+      Transfer F1: 0.4084
+
+   Alpha = 0.75:
+      Transfer F1: 0.4361
+
+   Alpha = 1.00:
+      Transfer F1: 0.5177
+
+[3] Saving results...
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/correction_strength_dose_response.csv
+
+[4] Generating dose-response figure...
+   ✅ Figure saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/fig_correction_strength_dose_response.png
+
+======================================================================
+RESULTS SUMMARY
+======================================================================
+
+Alpha  Transfer F1
+-------------------------
+0.00    0.3559
+0.25    0.3776
+0.50    0.4084
+0.75    0.4361
+1.00    0.5177
+
+Total improvement (α=0 → α=1): +0.1618
+
+Monotonic increase: ✅ Yes
+
+======================================================================
+✅ TASK 3 COMPLETE
+======================================================================

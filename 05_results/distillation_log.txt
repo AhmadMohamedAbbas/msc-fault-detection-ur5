@@ -1,0 +1,66 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Full features: 144
+
+[1] Loading XGBoost teacher probabilities...
+   Teacher train probs: torch.Size([115776, 5])
+   Teacher val probs: torch.Size([25291, 5])
+   Train batches: 1809
+   Val batches: 396
+   Test batches: 186
+
+======================================================================
+KNOWLEDGE DISTILLATION TEST
+XGBoost Teacher → v4 Student
+======================================================================
+
+==================================================
+Testing: v4 (No Distillation)
+==================================================
+   Parameters: 170,917
+Epoch 10: train_loss=0.2601, val_loss=0.2718, val_f1=0.7455
+Epoch 20: train_loss=0.2509, val_loss=0.2710, val_f1=0.7490
+Epoch 30: train_loss=0.2455, val_loss=0.2556, val_f1=0.7851
+Epoch 40: train_loss=0.2290, val_loss=0.3231, val_f1=0.7799
+Test Macro F1: 0.8015, Test Accuracy: 0.8968
+
+==================================================
+Testing: v4 + Distillation (alpha=0.7, T=2.0)
+==================================================
+   Parameters: 170,917
+Epoch 1: train_loss=0.5193, val_loss=0.4092, val_f1=0.7140, lr=0.000500
+Epoch 10: train_loss=0.4341, val_loss=0.3850, val_f1=0.6488, lr=0.000452
+Test Macro F1: 0.6239, Test Accuracy: 0.8146
+
+==================================================
+Testing: v4 + Distillation (alpha=0.5, T=1.5)
+==================================================
+   Parameters: 170,917
+Epoch 1: train_loss=0.6065, val_loss=0.5605, val_f1=0.3724, lr=0.000500
+Epoch 10: train_loss=0.5868, val_loss=0.5498, val_f1=0.3412, lr=0.000452
+Epoch 20: train_loss=0.5790, val_loss=0.5451, val_f1=0.4078, lr=0.000327
+Epoch 30: train_loss=0.5671, val_loss=0.5237, val_f1=0.4899, lr=0.000173
+Test Macro F1: 0.5086, Test Accuracy: 0.7603
+
+======================================================================
+SUMMARY
+======================================================================
+                               Model Alpha Temperature   Val F1  Test F1  Test Acc
+                v4 (No Distillation)   N/A         N/A 0.786717 0.801476  0.896775
+v4 + Distillation (alpha=0.7, T=2.0)   0.7         2.0 0.713997 0.623945  0.814642
+v4 + Distillation (alpha=0.5, T=1.5)   0.5         1.5 0.535175 0.508567  0.760251
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/distillation_results.csv
+
+======================================================================
+COMPARISON WITH XGBoost
+======================================================================
+XGBoost (reference): 0.844
+v4 (No Distillation)                    : 0.8015 (Gap: 0.0425)
+v4 + Distillation (alpha=0.7, T=2.0)    : 0.6239 (Gap: 0.2201)
+v4 + Distillation (alpha=0.5, T=1.5)    : 0.5086 (Gap: 0.3354)
+
+======================================================================
+TEST COMPLETE
+======================================================================

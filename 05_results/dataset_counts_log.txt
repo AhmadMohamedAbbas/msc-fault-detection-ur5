@@ -1,0 +1,31 @@
+======================================================================
+DATASET COUNT VERIFICATION
+======================================================================
+
+[1] Loading combined feature matrix...
+   Total rows: 164,821
+
+[2] Counts by source:
+   Simulation: 114,766
+   Real robot: 50,055
+   Total:      164,821
+
+[3] Counts by fault type:
+   drift: 29,007
+   payload: 22,360
+   none: 85,622
+   contact: 12,620
+   friction: 15,212
+
+[4] Counts by source and fault type:
+fault_type              contact  drift  friction   none  payload
+source                                                          
+real_ur5_rtde                 0  17297         0  25575     7183
+simulation_downsampled    12620  11710     15212  60047    15177
+
+[5] Saving summary...
+   ✅ Summary saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/dataset_counts_summary.csv
+
+======================================================================
+✅ VERIFICATION COMPLETE
+======================================================================

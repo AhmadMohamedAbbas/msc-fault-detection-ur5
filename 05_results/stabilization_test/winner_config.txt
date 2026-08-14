@@ -1,0 +1,7 @@
+======================================================================
+WINNER CONFIGURATION
+======================================================================
+
+Condition: + Stabilization (LR=5e-4, clipping, cosine annealing)
+Mean Macro F1: 0.8066 ± 0.0011
+Improvement over baseline: +0.0316

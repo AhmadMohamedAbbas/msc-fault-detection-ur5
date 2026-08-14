@@ -1,0 +1,5 @@
+Metric,Value
+AUC-ROC,0.19409516843520522
+Binary F1 (Youden threshold),0.6564685811771396
+Best F1 (PR curve),0.6570927755958423
+Optimal threshold,0.029812077060341835

@@ -1,0 +1,2 @@
+model,macro_f1,accuracy
+LSTM-Only,0.7741422346258272,0.8847773006651511

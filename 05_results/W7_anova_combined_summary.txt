@@ -1,0 +1,35 @@
+ANOVA Summary – Combined Dataset
+===============================
+Total features tested: 144
+Significant features (Bonferroni): 142/144 (99%)
+Bonferroni threshold: p < 0.00034722
+
+Significant features by family:
+family
+1-time_domain       70
+2-freq              24
+3-tracking_error    30
+5-ee_pose           18
+
+Top 20 features:
+        feature           family       F_stat
+  te_j4_max_abs 3-tracking_error 42868.692280
+  te_j0_max_abs 3-tracking_error 42330.324693
+  te_j3_max_abs 3-tracking_error 39385.241579
+      te_j4_rms 3-tracking_error 35897.678577
+      te_j0_rms 3-tracking_error 35627.828094
+  te_j1_max_abs 3-tracking_error 35540.681104
+      te_j3_rms 3-tracking_error 33880.928323
+      te_j1_rms 3-tracking_error 30575.630972
+  te_j2_max_abs 3-tracking_error 27826.977063
+  te_j5_max_abs 3-tracking_error 26729.490584
+      te_j2_rms 3-tracking_error 24617.993533
+      te_j5_rms 3-tracking_error 22451.499359
+     j4_eff_rms    1-time_domain 20105.578802
+      te_j4_std 3-tracking_error 14687.849980
+      te_j0_std 3-tracking_error 14445.491909
+      te_j3_std 3-tracking_error 12914.416470
+     j3_eff_rms    1-time_domain 12658.364953
+      te_j5_std 3-tracking_error 10732.340514
+      te_j1_std 3-tracking_error  9468.019162
+j2_eff_spec_ent           2-freq  9165.972849

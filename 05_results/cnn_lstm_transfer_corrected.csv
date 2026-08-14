@@ -1,0 +1,2 @@
+model,transfer_macro_f1,transfer_accuracy,classes
+CNN-LSTM,0.5830234653304454,0.7970432524223354,"['drift', 'none', 'payload']"

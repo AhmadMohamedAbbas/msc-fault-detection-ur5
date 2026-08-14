@@ -1,0 +1,57 @@
+Using device: cuda
+
+[1] Loading Health Index data...
+   Loaded 15 HI sequences
+
+[2] Creating RUL labels...
+   friction_moderate: failure at 0/76
+   none_moderate: failure at 155/155
+   drift_moderate: failure at 0/59
+   friction_mild: failure at 0/75
+   drift_severe: failure at 0/48
+   contact_severe: failure at 6/37
+   drift_mild: failure at 5/68
+   contact_moderate: failure at 18/76
+   none_severe: failure at 155/155
+   friction_severe: failure at 0/76
+   payload_severe: failure at 0/76
+   payload_moderate: failure at 0/76
+   payload_mild: failure at 0/75
+   contact_mild: failure at 0/75
+   none_mild: failure at 155/155
+
+[3] Creating sequence dataset for LSTM...
+   Total sequences: 982
+   Input shape: (982, 20)
+   Output shape: (982,)
+
+[4] Splitting by cycle (leakage-safe)...
+   Train cycles: 10
+   Val cycles:   2
+   Test cycles:  3
+   Train samples: 712
+   Val samples:   112
+   Test samples:  158
+
+[5] Building LSTM RUL regressor...
+   Model parameters: 50,497
+
+[6] Training RUL LSTM...
+   Epoch 0: train_loss=0.1161, val_loss=0.0619
+   Epoch 20: train_loss=0.0440, val_loss=0.0075
+   Best validation loss: 0.0007
+
+[7] Evaluating on test set...
+
+   RMSE: 1.37 timesteps
+   MAE:  1.17 timesteps
+
+[8] Generating RUL prediction plots...
+   ✅ RUL plot saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul/fig_rul_results.png
+
+[9] Saving RUL results...
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul
+
+======================================================================
+✅ RUL REGRESSION COMPLETE
+======================================================================

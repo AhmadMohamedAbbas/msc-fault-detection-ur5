@@ -1,0 +1,11 @@
+Feature,ANOVA Rank,XGBoost Rank,SHAP (XGBoost) Rank,SHAP (CNN-LSTM) Rank
+te_j4_max_abs,1,1,2,2
+te_j3_max_abs,2,2,3,1
+te_j0_max_abs,3,5,4,3
+te_j5_rms,8,8,7,6
+te_j4_rms,9,10,8,7
+te_j2_rms,12,13,10,9
+te_j0_rms,15,16,11,10
+te_j3_std,18,19,13,4
+te_j2_std,20,21,15,5
+te_j1_std,22,24,17,8

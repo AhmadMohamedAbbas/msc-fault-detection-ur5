@@ -1,0 +1,29 @@
+Using device: cuda
+
+[1] Loading test data...
+   Test size: 23754
+
+[2] Getting XGBoost predictions...
+   XGBoost Accuracy: 0.9334 | ECE: 0.0046
+
+[3] Getting Random Forest predictions...
+   ✅ Loaded Random Forest model
+   Random Forest Accuracy: 0.9301 | ECE: 0.0104
+
+[4] Getting Ensemble predictions...
+   Loading CNN-LSTM models (10 seeds)...
+   Ensemble Accuracy: 0.9360 | ECE: 0.0308
+
+[5] Generating reliability diagrams...
+   ✅ Figure saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/fig_calibration_reliability_diagrams.png
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/calibration_results.csv
+
+======================================================================
+CALIBRATION SUMMARY
+======================================================================
+        Model  Accuracy      ECE
+      XGBoost  0.933443 0.004606
+Random Forest  0.930075 0.010416
+     Ensemble  0.936011 0.030781
+
+✅ TASK 4 COMPLETE

@@ -1,0 +1,13 @@
+Training Autoencoder on 59935 normal-only ('none') windows
+Epoch   0  loss=0.00089
+Epoch  10  loss=0.00009
+Epoch  20  loss=0.00007
+Epoch  30  loss=0.00006
+Epoch  40  loss=0.00005
+Epoch  50  loss=0.00005
+Epoch  60  loss=0.00004
+Epoch  70  loss=0.00004
+Epoch  80  loss=0.00004
+Epoch  90  loss=0.00004
+
+Anomaly detection AUC-ROC: 0.811

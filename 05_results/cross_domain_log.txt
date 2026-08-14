@@ -1,0 +1,20 @@
+Simulation (train) class distribution:
+  contact   : 12620
+  drift     : 11710
+  friction  : 15212
+  none      : 60047
+  payload   : 15177
+Sim-only imbalance ratio = 5.13 : 1
+After SMOTE: 300235 simulation training rows
+
+Training Random Forest on simulation-only data (300235 rows)...
+Random Forest: transfer macro F1 = 0.117, accuracy = 0.189, gap = +0.714
+
+Training k-NN on simulation-only data (300235 rows)...
+k-NN: transfer macro F1 = 0.284, accuracy = 0.475, gap = +0.506
+SVM: subsampling 300235 rows to 30000 (same rule as Task 4)
+
+Training SVM on simulation-only data (30000 rows)...
+SVM: transfer macro F1 = 0.166, accuracy = 0.267, gap = +0.580
+
+Saved: 05_results/cross_domain_transfer_summary.csv

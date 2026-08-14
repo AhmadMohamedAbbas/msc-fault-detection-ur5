@@ -1,0 +1,99 @@
+{
+  "description": "UR5 inspection trajectory \u2014 6 waypoints, 16s cycle",
+  "generated_week": "Week 3",
+  "joint_names": [
+    "shoulder_pan_joint",
+    "shoulder_lift_joint",
+    "elbow_joint",
+    "wrist_1_joint",
+    "wrist_2_joint",
+    "wrist_3_joint"
+  ],
+  "cycle_duration_s": 16.0,
+  "waypoints": [
+    {
+      "label": "home",
+      "positions_rad": [
+        0.0,
+        -1.57,
+        0.0,
+        -1.57,
+        0.0,
+        0.0
+      ],
+      "time_from_start_s": 2.0
+    },
+    {
+      "label": "left_front",
+      "positions_rad": [
+        0.5,
+        -1.2,
+        0.8,
+        -1.8,
+        -0.5,
+        0.0
+      ],
+      "time_from_start_s": 4.5
+    },
+    {
+      "label": "forward_left",
+      "positions_rad": [
+        0.8,
+        -0.9,
+        1.1,
+        -1.5,
+        -0.8,
+        0.3
+      ],
+      "time_from_start_s": 7.0
+    },
+    {
+      "label": "centre_top",
+      "positions_rad": [
+        0.0,
+        -0.8,
+        1.2,
+        -1.4,
+        0.0,
+        0.0
+      ],
+      "time_from_start_s": 9.5
+    },
+    {
+      "label": "forward_right",
+      "positions_rad": [
+        -0.8,
+        -0.9,
+        1.1,
+        -1.5,
+        0.8,
+        -0.3
+      ],
+      "time_from_start_s": 12.0
+    },
+    {
+      "label": "right_front",
+      "positions_rad": [
+        -0.5,
+        -1.2,
+        0.8,
+        -1.8,
+        0.5,
+        0.0
+      ],
+      "time_from_start_s": 14.0
+    },
+    {
+      "label": "return_home",
+      "positions_rad": [
+        0.0,
+        -1.57,
+        0.0,
+        -1.57,
+        0.0,
+        0.0
+      ],
+      "time_from_start_s": 16.0
+    }
+  ]
+}

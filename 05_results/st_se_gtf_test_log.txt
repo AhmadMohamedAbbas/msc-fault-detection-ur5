@@ -1,0 +1,47 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Full features: 144, TE features: 30
+
+======================================================================
+ST-SE-GTF FULL ARCHITECTURE TEST
+======================================================================
+
+==================================================
+Testing: Baseline (LSTM+Fusion, 30 TE features)
+==================================================
+   Fusion features: 30
+   Parameters: 121,989
+Epoch 1: train_loss=0.3715, val_loss=0.3042, val_f1=0.6435
+Epoch 10: train_loss=0.2519, val_loss=0.2562, val_f1=0.7406
+Epoch 20: train_loss=0.2443, val_loss=0.2545, val_f1=0.7365
+Epoch 30: train_loss=0.2405, val_loss=0.2477, val_f1=0.7082
+Epoch 40: train_loss=0.2398, val_loss=0.2560, val_f1=0.7515
+Epoch 50: train_loss=0.2386, val_loss=0.2553, val_f1=0.7541
+Test Macro F1: 0.7762, Test Accuracy: 0.8562
+
+==================================================
+Testing: ST-SE-GTF (TCN+SE+StatPool, 144 features)
+==================================================
+   Fusion features: 144
+   Parameters: 611,909
+Epoch 1: train_loss=0.2970, val_loss=0.2591, val_f1=0.7156
+Epoch 10: train_loss=0.2330, val_loss=0.2428, val_f1=0.7527
+Epoch 20: train_loss=0.2287, val_loss=0.2355, val_f1=0.7635
+Epoch 30: train_loss=0.2260, val_loss=0.2380, val_f1=0.7627
+Epoch 40: train_loss=0.2243, val_loss=0.2355, val_f1=0.7651
+Epoch 50: train_loss=0.2258, val_loss=0.2485, val_f1=0.7626
+Test Macro F1: 0.7828, Test Accuracy: 0.8621
+
+======================================================================
+SUMMARY
+======================================================================
+                                    Model  Fusion Dim   Val F1  Test F1  Test Acc
+   Baseline (LSTM+Fusion, 30 TE features)          30 0.756634 0.776230  0.856235
+ST-SE-GTF (TCN+SE+StatPool, 144 features)         144 0.767877 0.782833  0.862086
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/st_se_gtf_test_results.csv
+
+======================================================================
+TEST COMPLETE
+======================================================================

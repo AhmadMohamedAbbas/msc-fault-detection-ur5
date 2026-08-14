@@ -1,0 +1,53 @@
+======================================================================
+WILCOXON SIGNIFICANCE TESTS (CORRECTED DATA)
+======================================================================
+✅ Loaded sequences: (164821, 125, 30)
+✅ Loaded Split A: train=115776, val=25291, test=23754
+✅ Loaded label map: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Using device: cuda
+
+======================================================================
+RUNNING 10 SEEDS FOR EACH VARIANT
+======================================================================
+⏱️ This will take ~2-3 hours on GPU, longer on CPU.
+
+Seed 0...
+   Full: 0.8056, TE-Raw-Only: 0.7692, No-TE: 0.7819
+Seed 1...
+   Full: 0.8003, TE-Raw-Only: 0.7964, No-TE: 0.7518
+Seed 2...
+   Full: 0.7896, TE-Raw-Only: 0.7944, No-TE: 0.7827
+Seed 3...
+   Full: 0.7912, TE-Raw-Only: 0.7863, No-TE: 0.7708
+Seed 4...
+   Full: 0.8012, TE-Raw-Only: 0.7779, No-TE: 0.7730
+Seed 5...
+   Full: 0.7986, TE-Raw-Only: 0.7774, No-TE: 0.7461
+Seed 6...
+   Full: 0.7952, TE-Raw-Only: 0.7802, No-TE: 0.7476
+Seed 7...
+   Full: 0.8009, TE-Raw-Only: 0.7953, No-TE: 0.7648
+Seed 8...
+   Full: 0.7981, TE-Raw-Only: 0.7971, No-TE: 0.7622
+Seed 9...
+   Full: 0.8001, TE-Raw-Only: 0.7963, No-TE: 0.7591
+
+======================================================================
+WILCOXON TEST RESULTS
+======================================================================
+
+[Test A -- Fusion Architecture]
+   Full model:         mean=0.7981, std=0.0046
+   TE-raw-only:        mean=0.7870, std=0.0097
+   Difference:         0.0110
+   Wilcoxon W = 51.0, p = 0.00684
+   → SIGNIFICANT (p<0.05)
+
+[Test B -- TE Total Contribution]
+   Full model:         mean=0.7981, std=0.0046
+   No-TE-anywhere:     mean=0.7640, std=0.0125
+   Difference:         0.0341
+   Wilcoxon W = 55.0, p = 0.00098
+   → SIGNIFICANT (p<0.05)
+
+✅ Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/wilcoxon_corrected.txt

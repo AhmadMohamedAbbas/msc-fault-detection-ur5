@@ -1,0 +1,9 @@
+Feature,ANOVA Rank,RF Importance Rank,XGBoost Importance Rank,SHAP (XGBoost) Rank,SHAP (CNN-LSTM) Rank,Avg Rank
+j0_pos_kurt,,,,1.0,,1.0
+j0_pos_std,,,,3.0,,3.0
+j4_pos_kurt,,,3.0,,,3.0
+j0_pos_skew,,,,4.0,,4.0
+j0_pos_rms,,,,5.0,,5.0
+j1_pos_rms,,,16.0,2.0,,9.0
+j1_pos_kurt,,,13.0,,,13.0
+j0_vel_std,,20.0,,,,20.0

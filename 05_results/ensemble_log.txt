@@ -1,0 +1,40 @@
+Using device: cuda
+
+[1] Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Features: 144, Sequence shape: (115776, 125, 30)
+Classes: ['contact', 'drift', 'friction', 'none', 'payload']
+
+[2] Loading XGBoost model...
+   XGBoost model loaded.
+   XGBoost Test Macro F1: 0.8444
+
+[3] Training CNN-LSTM with stabilization (single seed)...
+   Epoch 1: train_loss=11.6621, val_loss=0.5131, val_f1=0.6340
+   Epoch 20: train_loss=0.2642, val_loss=0.2743, val_f1=0.7655
+   Epoch 40: train_loss=0.2462, val_loss=0.2404, val_f1=0.7590
+   Epoch 60: train_loss=0.2117, val_loss=0.2364, val_f1=0.7747
+   CNN-LSTM Test Macro F1: 0.7890
+
+[4] Checking complementarity (per-class F1)...
+
+   Per-class F1:
+   Class           XGBoost   CNN-LSTM     Better
+   contact          0.5730     0.3770        XGB
+   drift            0.9986     0.9873        XGB
+   friction         0.6791     0.6562        XGB
+   none             0.9924     0.9556        XGB
+   payload          0.9786     0.9691        XGB
+
+   Number of classes where one model beats the other: 5 / 5
+
+[5] Building ensemble (average probabilities)...
+   Ensemble Macro F1: 0.8480
+
+   Comparison:
+   XGBoost            : 0.8444
+   CNN-LSTM           : 0.7890
+   Ensemble (avg prob): 0.8480
+   ✅ Ensemble beats both individual models!
+
+   Results saved to 05_results/ensemble_results.csv

@@ -1,0 +1,123 @@
+======================================================================
+HYPERPARAMETER SEARCH (SMALL GRID)
+======================================================================
+Total configurations: 12
+
+Configurations:
+    1. LSTM=64, Dropout=0.3, LR=1.0e-03
+    2. LSTM=64, Dropout=0.3, LR=5.0e-04
+    3. LSTM=64, Dropout=0.5, LR=1.0e-03
+    4. LSTM=64, Dropout=0.5, LR=5.0e-04
+    5. LSTM=128, Dropout=0.3, LR=1.0e-03
+    6. LSTM=128, Dropout=0.3, LR=5.0e-04
+    7. LSTM=128, Dropout=0.5, LR=1.0e-03
+    8. LSTM=128, Dropout=0.5, LR=5.0e-04
+    9. LSTM=256, Dropout=0.3, LR=1.0e-03
+   10. LSTM=256, Dropout=0.3, LR=5.0e-04
+   11. LSTM=256, Dropout=0.5, LR=1.0e-03
+   12. LSTM=256, Dropout=0.5, LR=5.0e-04
+
+[1] Loading data...
+   Sequences: (164821, 125, 30)
+   Split A: train=115776, val=25291, test=23754
+   Label map: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Device: cuda
+
+[2] Preparing data loaders...
+
+======================================================================
+RUNNING SEARCH
+======================================================================
+
+[1/12] Config: LSTM=64, Dropout=0.3, LR=1.0e-03
+   Training... Val F1=0.7717, Loss=0.3451
+
+[2/12] Config: LSTM=64, Dropout=0.3, LR=5.0e-04
+   Training... Val F1=0.7458, Loss=0.3475
+
+[3/12] Config: LSTM=64, Dropout=0.5, LR=1.0e-03
+   Training... Val F1=0.7457, Loss=0.3440
+
+[4/12] Config: LSTM=64, Dropout=0.5, LR=5.0e-04
+   Training... Val F1=0.7746, Loss=0.3406
+
+[5/12] Config: LSTM=128, Dropout=0.3, LR=1.0e-03
+   Training... Val F1=0.7538, Loss=0.3488
+
+[6/12] Config: LSTM=128, Dropout=0.3, LR=5.0e-04
+   Training... Val F1=0.7732, Loss=0.3324
+
+[7/12] Config: LSTM=128, Dropout=0.5, LR=1.0e-03
+   Training... Val F1=0.7598, Loss=0.3512
+
+[8/12] Config: LSTM=128, Dropout=0.5, LR=5.0e-04
+   Training... Val F1=0.7585, Loss=0.3444
+
+[9/12] Config: LSTM=256, Dropout=0.3, LR=1.0e-03
+   Training... Val F1=0.7648, Loss=0.3349
+
+[10/12] Config: LSTM=256, Dropout=0.3, LR=5.0e-04
+   Training... Val F1=0.7712, Loss=0.3338
+
+[11/12] Config: LSTM=256, Dropout=0.5, LR=1.0e-03
+   Training... Val F1=0.7599, Loss=0.3413
+
+[12/12] Config: LSTM=256, Dropout=0.5, LR=5.0e-04
+   Training... Val F1=0.7692, Loss=0.3482
+
+Search completed in 30.2 minutes
+
+======================================================================
+SEARCH RESULTS
+======================================================================
+      config_id  lstm_hidden  dropout  learning_rate  val_macro_f1  val_loss
+ h64_d05_lr5e04           64      0.5         0.0005      0.774631  0.340641
+h128_d03_lr5e04          128      0.3         0.0005      0.773170  0.332377
+ h64_d03_lr1e03           64      0.3         0.0010      0.771735  0.345063
+h256_d03_lr5e04          256      0.3         0.0005      0.771225  0.333818
+h256_d05_lr5e04          256      0.5         0.0005      0.769168  0.348211
+h256_d03_lr1e03          256      0.3         0.0010      0.764793  0.334882
+h256_d05_lr1e03          256      0.5         0.0010      0.759936  0.341285
+h128_d05_lr1e03          128      0.5         0.0010      0.759784  0.351170
+h128_d05_lr5e04          128      0.5         0.0005      0.758456  0.344421
+h128_d03_lr1e03          128      0.3         0.0010      0.753831  0.348757
+ h64_d03_lr5e04           64      0.3         0.0005      0.745785  0.347472
+ h64_d05_lr1e03           64      0.5         0.0010      0.745693  0.343990
+
+======================================================================
+🏆 WINNER: h64_d05_lr5e04
+   LSTM Hidden: 64
+   Dropout: 0.5
+   Learning Rate: 5.0e-04
+   Validation Macro F1: 0.7746
+   Validation Loss: 0.3406
+
+✅ Full results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/hyperparameter_search/hyperparameter_search_summary.csv
+✅ Winner config saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/hyperparameter_search/winner_config.txt
+
+======================================================================
+SUMMARY TABLE (for documentation)
+======================================================================
+
+All configurations tested (sorted by validation F1):
+
+      config_id  lstm_hidden  dropout learning_rate  val_macro_f1  val_loss
+ h64_d05_lr5e04           64      0.5       5.0e-04      0.774631  0.340641
+h128_d03_lr5e04          128      0.3       5.0e-04      0.773170  0.332377
+ h64_d03_lr1e03           64      0.3       1.0e-03      0.771735  0.345063
+h256_d03_lr5e04          256      0.3       5.0e-04      0.771225  0.333818
+h256_d05_lr5e04          256      0.5       5.0e-04      0.769168  0.348211
+h256_d03_lr1e03          256      0.3       1.0e-03      0.764793  0.334882
+h256_d05_lr1e03          256      0.5       1.0e-03      0.759936  0.341285
+h128_d05_lr1e03          128      0.5       1.0e-03      0.759784  0.351170
+h128_d05_lr5e04          128      0.5       5.0e-04      0.758456  0.344421
+h128_d03_lr1e03          128      0.3       1.0e-03      0.753831  0.348757
+ h64_d03_lr5e04           64      0.3       5.0e-04      0.745785  0.347472
+ h64_d05_lr1e03           64      0.5       1.0e-03      0.745693  0.343990
+
+✅ Table saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/hyperparameter_search/hyperparameter_search_table.csv
+
+======================================================================
+✅ HYPERPARAMETER SEARCH COMPLETE
+   Winner: h64_d05_lr5e04
+   Next step: Re-run winner with 10 seeds in Week 2

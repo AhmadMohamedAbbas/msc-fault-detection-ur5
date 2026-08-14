@@ -1,0 +1,10 @@
+======================================================================
+HYPERPARAMETER SEARCH WINNER
+======================================================================
+
+Config ID: h64_d05_lr5e04
+LSTM Hidden: 64
+Dropout: 0.5
+Learning Rate: 5.0e-04
+Validation Macro F1: 0.7746
+Validation Loss: 0.3406

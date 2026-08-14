@@ -1,0 +1,54 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Full features: 144, TE features: 30
+
+======================================================================
+FINAL V4 MODEL TEST
+CNN-LSTM + StatPool + Full 144 Features
+======================================================================
+
+==================================================
+Testing: Baseline (LSTM + 30 TE)
+==================================================
+   Fusion features: 30
+   Parameters: 121,989
+Epoch 1: train_loss=0.3867, val_loss=0.3071, val_f1=0.6353, lr=0.000500
+Epoch 10: train_loss=0.2474, val_loss=0.2557, val_f1=0.7436, lr=0.000452
+Epoch 20: train_loss=0.2383, val_loss=0.2419, val_f1=0.7596, lr=0.000327
+Epoch 30: train_loss=0.2376, val_loss=0.2716, val_f1=0.7584, lr=0.000173
+Epoch 40: train_loss=0.2149, val_loss=0.2180, val_f1=0.7768, lr=0.000048
+Test Macro F1: 0.7964, Test Accuracy: 0.8824
+
+==================================================
+Testing: v4 (CNN-LSTM + StatPool + Full 144)
+==================================================
+   Fusion features: 144
+   Parameters: 170,917
+Epoch 1: train_loss=0.3224, val_loss=0.2506, val_f1=0.7189, lr=0.000500
+Epoch 10: train_loss=0.2341, val_loss=0.2443, val_f1=0.7535, lr=0.000452
+Epoch 20: train_loss=0.2239, val_loss=0.2451, val_f1=0.7551, lr=0.000327
+Epoch 30: train_loss=0.2129, val_loss=0.2532, val_f1=0.7679, lr=0.000173
+Epoch 40: train_loss=0.1977, val_loss=0.2893, val_f1=0.7678, lr=0.000048
+Epoch 50: train_loss=0.1866, val_loss=0.2701, val_f1=0.7829, lr=0.000000
+Test Macro F1: 0.8082, Test Accuracy: 0.8928
+
+======================================================================
+SUMMARY
+======================================================================
+                              Model  Fusion Dim   Val F1  Test F1  Test Acc
+            Baseline (LSTM + 30 TE)          30 0.783669 0.796387  0.882378
+v4 (CNN-LSTM + StatPool + Full 144)         144 0.784475 0.808215  0.892776
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/v4_final_results.csv
+
+======================================================================
+COMPARISON WITH XGBoost
+======================================================================
+XGBoost (reference): 0.844
+Baseline (LSTM + 30 TE)            : 0.7964 (Gap: 0.0476)
+v4 (CNN-LSTM + StatPool + Full 144): 0.8082 (Gap: 0.0358)
+
+======================================================================
+TEST COMPLETE
+======================================================================

@@ -1,0 +1,5 @@
+Family,Features,Significant,Best feature,Median F
+1 - Time-domain,72,70 (97%),"j4_eff_rms (rank 1, F=29513)",692
+2 - Frequency-domain,24,24 (100%),"j2_eff_spec_ent (rank 15, F=12261)",697
+3 - Tracking error (novel),30,30 (100%),"te_j3_max_abs (rank 3, F=24706)",8898
+5 - End-effector pose,18,18 (100%),"ee_pitch_std (rank 43, F=2501)",1953

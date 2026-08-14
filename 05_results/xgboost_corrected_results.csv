@@ -1,0 +1,2 @@
+model,macro_f1,accuracy
+XGBoost,0.8443534688591058,0.9334427885829755

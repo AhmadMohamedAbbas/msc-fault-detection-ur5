@@ -1,0 +1,46 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Full features: 144, TE features: 30
+
+======================================================================
+ST-SE-GTF v3 STABILIZED TEST
+(LR=5e-4 + Gradient Clipping + GRN Dropout)
+======================================================================
+
+==================================================
+Testing: Baseline (LSTM+Fusion, 30 TE)
+==================================================
+   Fusion features: 30
+   Parameters: 121,989
+Epoch 1: train_loss=0.3916, val_loss=0.3024, val_f1=0.6362, lr=0.000500
+Epoch 10: train_loss=0.2456, val_loss=0.2468, val_f1=0.7505, lr=0.000452
+Epoch 20: train_loss=0.2389, val_loss=0.2533, val_f1=0.7514, lr=0.000327
+Epoch 30: train_loss=0.2296, val_loss=0.2260, val_f1=0.7770, lr=0.000173
+Epoch 40: train_loss=0.2129, val_loss=0.2236, val_f1=0.7715, lr=0.000048
+Epoch 50: train_loss=0.2004, val_loss=0.2156, val_f1=0.7771, lr=0.000000
+Test Macro F1: 0.7986, Test Accuracy: 0.8873
+
+==================================================
+Testing: ST-SE-GTF v3 Stable (TCN+Attn+GRN, 144)
+==================================================
+   Fusion features: 144
+   Parameters: 1,334,469
+Epoch 1: train_loss=0.3006, val_loss=0.2644, val_f1=0.7373, lr=0.000500
+Epoch 10: train_loss=0.2097, val_loss=0.4673, val_f1=0.7195, lr=0.000452
+Epoch 20: train_loss=0.2040, val_loss=0.2809, val_f1=0.7791, lr=0.000327
+Epoch 30: train_loss=0.1980, val_loss=0.3187, val_f1=0.7626, lr=0.000173
+Test Macro F1: 0.7710, Test Accuracy: 0.8553
+
+======================================================================
+SUMMARY
+======================================================================
+                                  Model  Fusion Dim  Val F1  Test F1  Test Acc
+          Baseline (LSTM+Fusion, 30 TE)          30 0.78133 0.798631  0.887303
+ST-SE-GTF v3 Stable (TCN+Attn+GRN, 144)         144 0.77907 0.771004  0.855309
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/st_se_gtf_v3_stable_results.csv
+
+======================================================================
+TEST COMPLETE
+======================================================================

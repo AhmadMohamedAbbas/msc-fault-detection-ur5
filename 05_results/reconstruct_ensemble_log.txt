@@ -1,0 +1,25 @@
+======================================================================
+RECONSTRUCT FULL 7-MODEL TABLE 4.10
+======================================================================
+[1] Loaded 10 seeds, models: ['CNN-LSTM', 'LSTM-Only', 'Random Forest', 'SVM', 'XGBoost', 'k-NN']
+[2] Ensemble CSV columns: ['seed', 'xgb_f1', 'cnn_f1', 'ensemble_f1', 'improvement']
+   Using column: 'ensemble_f1'
+   Loaded 10 Ensemble F1 values
+[3] Added Ensemble column, shape: (10, 7)
+[4] Available models for ranking: ['Ensemble', 'XGBoost', 'Random Forest', 'k-NN', 'CNN-LSTM', 'SVM', 'LSTM-Only']
+
+[5] Average ranks (10 seeds, 1 = best):
+----------------------------------------
+   Ensemble       : 1.00
+   XGBoost        : 2.00
+   Random Forest  : 3.00
+   k-NN           : 4.60
+   CNN-LSTM       : 4.50
+   SVM            : 6.20
+   LSTM-Only      : 6.70
+
+[6] Friedman test (across 7 models): χ²=57.30, p=1.588e-10
+
+======================================================================
+✅ RECONSTRUCTION COMPLETE
+======================================================================

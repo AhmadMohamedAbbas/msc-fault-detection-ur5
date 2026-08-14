@@ -1,0 +1,11 @@
+After SMOTE: 299675 training rows
+5-fold CV accuracy: 0.970 +/- 0.001
+5-fold CV macro F1:  0.970 +/- 0.001
+
+Test set -- Macro F1: 0.831, Precision: 0.829, Recall: 0.833
+Confusion matrix:
+ [[ 1037     4   852     0     0]
+ [   35  4289    27     0     0]
+ [  777     2  1501     2     0]
+ [    4     0     8 12711   121]
+ [    0     0     0    53  3301]]

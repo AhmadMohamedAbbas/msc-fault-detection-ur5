@@ -1,0 +1,4 @@
+Model,Accuracy,ECE,Calibration Status
+XGBoost,0.9334,0.0046,Excellent
+Random Forest,0.9301,0.0104,Good
+Ensemble,0.936,0.0308,Good

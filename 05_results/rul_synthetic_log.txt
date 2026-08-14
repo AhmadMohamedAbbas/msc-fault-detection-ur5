@@ -1,0 +1,25 @@
+Using device: cuda
+
+[1] Loading Health Index sequences...
+
+[2] Building synthetic degradation trajectories...
+
+[3] Splitting by trajectory (Leakage-safe)...
+   Train faults: ['payload', 'friction', 'contact']
+   Test faults:  ['drift']
+   Train sequences: 465
+   Val sequences:   117
+   Test sequences:  155
+   Epoch 0: val_loss=0.032845
+   Epoch 10: val_loss=0.074373
+   Epoch 20: val_loss=0.067769
+   Epoch 30: val_loss=0.068038
+   Epoch 40: val_loss=0.079543
+
+[4] Evaluating on unseen test trajectory...
+
+   RMSE: 0.2906
+   MAE:  0.2432
+
+✅ Plot saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul_synthetic/fig_rul_synthetic_results.png
+✅ SYNTHETIC RUL REGRESSION COMPLETE

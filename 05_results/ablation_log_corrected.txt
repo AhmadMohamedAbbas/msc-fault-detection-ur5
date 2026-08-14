@@ -1,0 +1,150 @@
+======================================================================
+ABLATION STUDY (CORRECTED DATA)
+======================================================================
+✅ Loaded sequences: (164821, 125, 30)
+✅ Loaded Split A: train=115776, val=25291, test=23754
+✅ Loaded label map: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Using device: cuda
+   Class weights: tensor([2.5403, 1.0878, 2.1705, 0.3864, 1.5672], device='cuda:0')
+
+======================================================================
+RUNNING 6 ABLATION VARIANTS
+======================================================================
+⏱️ This will take several hours. Let it run.
+   Each variant trains up to 60 epochs with early stopping.
+
+
+============================================================
+[1/6] Variant: full_model
+============================================================
+   Raw channels: 30
+   Fusion features: 144
+   Epoch  0: val_loss=0.3878 (best)
+   Epoch  1: val_loss=0.3724 (best)
+   Epoch  2: val_loss=0.3661 (best)
+   Epoch  3: val_loss=0.3547 (best)
+   Epoch 10: val_loss=0.3482 (best=0.3385)
+   Epoch 20: val_loss=0.3539 (best=0.3337)
+   Epoch 30: val_loss=0.3384 (best=0.3296)
+   Epoch 40: val_loss=0.3223 (best)
+   Epoch 40: val_loss=0.3223 (best=0.3223)
+   Epoch 50: val_loss=0.3398 (best=0.3195)
+   ⏹️ Early stopping at epoch 56
+   Evaluating on test set...
+   ✅ full_model: macro F1 = 0.7853
+
+============================================================
+[2/6] Variant: no_te_anywhere
+============================================================
+   Raw channels: 24
+   Fusion features: 114
+   Epoch  0: val_loss=0.5687 (best)
+   Epoch  1: val_loss=0.5193 (best)
+   Epoch  2: val_loss=0.5169 (best)
+   Epoch 10: val_loss=0.5090 (best)
+   Epoch 10: val_loss=0.5090 (best=0.5090)
+   Epoch 20: val_loss=0.4917 (best=0.4733)
+   Epoch 30: val_loss=0.4735 (best=0.4583)
+   Epoch 40: val_loss=0.4622 (best=0.4387)
+   Epoch 50: val_loss=0.4735 (best=0.4367)
+   ⏹️ Early stopping at epoch 54
+   Evaluating on test set...
+   ✅ no_te_anywhere: macro F1 = 0.7427
+
+============================================================
+[3/6] Variant: te_raw_only
+============================================================
+   Raw channels: 30
+   Fusion features: 114
+   Epoch  0: val_loss=0.4178 (best)
+   Epoch  1: val_loss=0.3950 (best)
+   Epoch  2: val_loss=0.3601 (best)
+   Epoch  4: val_loss=0.3552 (best)
+   Epoch 10: val_loss=0.3449 (best)
+   Epoch 10: val_loss=0.3449 (best=0.3449)
+   Epoch 20: val_loss=0.3539 (best=0.3383)
+   Epoch 30: val_loss=0.3441 (best=0.3349)
+   Epoch 40: val_loss=0.3419 (best=0.3253)
+   ⏹️ Early stopping at epoch 43
+   Evaluating on test set...
+   ✅ te_raw_only: macro F1 = 0.7936
+
+============================================================
+[4/6] Variant: te_fusion_only
+============================================================
+   Raw channels: 24
+   Fusion features: 144
+   Epoch  0: val_loss=0.3976 (best)
+   Epoch  1: val_loss=0.3778 (best)
+   Epoch  2: val_loss=0.3594 (best)
+   Epoch  4: val_loss=0.3540 (best)
+   Epoch 10: val_loss=0.3419 (best)
+   Epoch 10: val_loss=0.3419 (best=0.3419)
+   Epoch 20: val_loss=0.3509 (best=0.3317)
+   Epoch 30: val_loss=0.3305 (best=0.3193)
+   ⏹️ Early stopping at epoch 39
+   Evaluating on test set...
+   ✅ te_fusion_only: macro F1 = 0.7962
+
+============================================================
+[5/6] Variant: no_eepose_anywhere
+============================================================
+   Raw channels: 24
+   Fusion features: 126
+   Epoch  0: val_loss=0.3948 (best)
+   Epoch  1: val_loss=0.3752 (best)
+   Epoch  2: val_loss=0.3540 (best)
+   Epoch  4: val_loss=0.3537 (best)
+   Epoch 10: val_loss=0.3393 (best=0.3383)
+   Epoch 20: val_loss=0.3392 (best=0.3339)
+   ⏹️ Early stopping at epoch 27
+   Evaluating on test set...
+   ✅ no_eepose_anywhere: macro F1 = 0.7856
+
+============================================================
+[6/6] Variant: no_te_no_eepose
+============================================================
+   Raw channels: 18
+   Fusion features: 96
+   Epoch  0: val_loss=0.5561 (best)
+   Epoch  1: val_loss=0.5351 (best)
+   Epoch  3: val_loss=0.5258 (best)
+   Epoch 10: val_loss=0.5439 (best=0.5050)
+   ⏹️ Early stopping at epoch 16
+   Evaluating on test set...
+   ✅ no_te_no_eepose: macro F1 = 0.7307
+
+======================================================================
+SAVING RESULTS
+======================================================================
+✅ Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/table_4_9_ablation_study_corrected.csv
+
+======================================================================
+ABLATION STUDY SUMMARY
+======================================================================
+           variant  n_channels  n_fusion_features  macro_f1  delta_vs_full
+        full_model          30                144  0.785271       0.000000
+    no_te_anywhere          24                114  0.742728      -0.042543
+       te_raw_only          30                114  0.793620       0.008349
+    te_fusion_only          24                144  0.796245       0.010974
+no_eepose_anywhere          24                126  0.785555       0.000283
+   no_te_no_eepose          18                 96  0.730740      -0.054531
+
+======================================================================
+COMPARISON WITH ORIGINAL (PRE-CORRECTION)
+======================================================================
+
+Variant                    Original  Corrected  Change
+------------------------------------------------------------
+full_model                   0.779      0.785    +0.006
+no_te_anywhere               0.692      0.743    +0.051
+te_raw_only                  0.751      0.794    +0.043
+te_fusion_only               0.742      0.796    +0.054
+no_eepose_anywhere           0.758      0.786    +0.028
+no_te_no_eepose              0.681      0.731    +0.050
+
+======================================================================
+✅ ABLATION STUDY COMPLETE
+   - 6 variants trained on corrected data
+   - Results saved to 05_results/table_4_9_ablation_study_corrected.csv
+   - Compare with original to see if correction changed TE contribution

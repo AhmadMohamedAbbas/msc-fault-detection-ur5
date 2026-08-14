@@ -1,0 +1,26 @@
+======================================================================
+STABILIZED CNN-LSTM CROSS-DOMAIN TRANSFER
+======================================================================
+
+Seeds: 5
+
+Summary by condition:
+                mean       std       min       max  count
+condition                                                
+No CORAL    0.493678  0.030967  0.469103  0.539745      5
+With CORAL  0.509746  0.027088  0.466491  0.538021      5
+
+Comparison with XGBoost:
+  XGBoost (No CORAL):  0.5850
+  CNN-LSTM (No CORAL): 0.4937 ± 0.0310
+  Difference:          -0.0913
+
+  XGBoost (With CORAL): 0.4690
+  CNN-LSTM (With CORAL): 0.5097 ± 0.0271
+  Difference:            +0.0407
+
+Best CNN-LSTM condition: With CORAL
+Best CNN-LSTM mean:       0.5097
+
+⚠️ CNN-LSTM does NOT beat XGBoost on cross-domain transfer.
+   Gap: 0.0753

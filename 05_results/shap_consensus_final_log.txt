@@ -1,0 +1,75 @@
+======================================================================
+SHAP CONSOLIDATION – 5-WAY (LOADING FROM CSV FILES)
+======================================================================
+
+[1] Loading feature names...
+   Features: 144
+
+[2] Loading ANOVA...
+   ✅ ANOVA loaded (20 features)
+
+[3] Loading Random Forest importance...
+   ✅ RF loaded (20 features)
+
+[4] Loading XGBoost importance...
+   ✅ XGBoost loaded (20 features)
+
+[5] Loading XGBoost SHAP from CSV...
+   ✅ XGBoost SHAP loaded (20 features)
+
+[6] Loading CNN-LSTM SHAP from CSV...
+   ✅ CNN-LSTM SHAP loaded (20 features)
+
+[7] Building consolidated 5-way ranking with consensus counts...
+
+   ✅ Consolidated table saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/shap_analysis/feature_importance_5way_consensus_final.csv
+
+======================================================================
+TOP 20 FEATURES (BY CONSENSUS)
+======================================================================
+      Feature Is_TE  ANOVA Rank  RF Rank  XGBoost Rank  SHAP (XGBoost) Rank  SHAP (CNN-LSTM) Rank  Consensus (out of 5)  Avg Rank
+te_j4_max_abs     ✅         5.0      3.0           1.0                  1.0                   2.0                     5  2.400000
+te_j3_max_abs     ✅         3.0      8.0           2.0                  2.0                   9.0                     5  4.800000
+te_j0_max_abs     ✅         8.0      7.0           5.0                  3.0                   3.0                     5  5.200000
+   j4_eff_rms               1.0      1.0           4.0                  7.0                  15.0                     5  5.600000
+   j3_eff_rms               2.0      4.0           7.0                  9.0                  16.0                     5  7.600000
+    te_j4_rms     ✅         9.0     10.0          10.0                  5.0                   7.0                     5  8.200000
+    te_j5_rms     ✅        10.0      NaN           8.0                  4.0                   6.0                     4  7.000000
+   j4_eff_std               NaN     13.0           6.0                  8.0                  17.0                     4 11.000000
+    te_j3_rms     ✅         6.0     16.0           NaN                 12.0                  14.0                     4 12.000000
+    te_j1_rms     ✅        14.0     12.0           NaN                 11.0                  13.0                     4 12.500000
+    te_j0_rms     ✅        11.0     17.0           NaN                 15.0                   8.0                     4 12.750000
+   j2_eff_rms               4.0      2.0          14.0                  NaN                   NaN                     3  6.666667
+  j4_pos_kurt               NaN      NaN           3.0                  6.0                  20.0                     3  9.666667
+te_j1_max_abs     ✅        13.0      5.0          15.0                  NaN                   NaN                     3 11.000000
+   j5_eff_std               NaN      6.0          12.0                  NaN                  19.0                     3 12.333333
+   j1_eff_rms              12.0     11.0           NaN                 17.0                   NaN                     3 13.333333
+   j3_eff_std               NaN      NaN           9.0                 14.0                  18.0                     3 13.666667
+    te_j3_std     ✅        18.0      NaN           NaN                  NaN                   1.0                     2  9.500000
+    te_j2_rms     ✅         NaN      NaN           NaN                 10.0                  10.0                     2 10.000000
+te_j5_max_abs     ✅         7.0     14.0           NaN                  NaN                   NaN                     2 10.500000
+
+======================================================================
+SUMMARY: TRACKING ERROR FEATURES
+======================================================================
+
+Tracking error features in top 20: 12/20 (60%)
+   te_j4_max_abs, te_j3_max_abs, te_j0_max_abs, te_j4_rms, te_j5_rms, te_j3_rms, te_j1_rms, te_j0_rms, te_j1_max_abs, te_j3_std
+
+Tracking error features in top 10: 7/10 (70%)
+   te_j4_max_abs, te_j3_max_abs, te_j0_max_abs, te_j4_rms, te_j5_rms, te_j3_rms, te_j1_rms
+
+Features with consensus ≥ 4 (appearing in 4+ methods):
+   ✅ te_j4_max_abs: 5/5
+   ✅ te_j3_max_abs: 5/5
+   ✅ te_j0_max_abs: 5/5
+    j4_eff_rms: 5/5
+    j3_eff_rms: 5/5
+   ✅ te_j4_rms: 5/5
+   ✅ te_j5_rms: 4/5
+    j4_eff_std: 4/5
+   ✅ te_j3_rms: 4/5
+   ✅ te_j1_rms: 4/5
+   ✅ te_j0_rms: 4/5
+
+✅ SHAP CONSOLIDATION COMPLETE

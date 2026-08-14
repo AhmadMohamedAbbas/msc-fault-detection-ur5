@@ -1,0 +1,55 @@
+Using device: cuda
+
+[1] Loading flagship ensemble model...
+   Classes: ['contact', 'drift', 'friction', 'none', 'payload']
+   'none' class index: 3
+   Loading CNN-LSTM models (10 seeds)...
+   Loaded 10 CNN-LSTM models
+
+[2] Loading full test cycles...
+   Total cycles: 2009
+   none_mild: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_normal_payload0.0_speed050_trial001.h5
+   none_moderate: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_normal_payload0.0_speed050_trial001.h5
+   none_severe: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_normal_payload0.0_speed050_trial001.h5
+   payload_mild: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_payload_payload0.0_speed100_mild_trial001.h5
+   payload_moderate: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_payload_payload0.0_speed100_moderate_trial001.h5
+   payload_severe: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_payload_payload0.0_speed100_severe_trial001.h5
+   friction_mild: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_friction_payload0.0_speed100_mild_trial001.h5
+   friction_moderate: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_friction_payload0.0_speed100_moderate_trial001.h5
+   friction_severe: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_friction_payload0.0_speed100_severe_trial001.h5
+   contact_mild: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_contact_payload0.0_speed100_mild_trial001.h5
+   contact_moderate: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_contact_payload0.0_speed100_moderate_trial001.h5
+   contact_severe: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_contact_payload0.0_speed100_severe_trial001.h5
+   drift_mild: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_drift_payload0.0_speed100_mild_trial001.h5
+   drift_moderate: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_drift_payload0.0_speed100_moderate_trial001.h5
+   drift_severe: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/combined_sim_fault_drift_payload0.0_speed100_severe_trial001.h5
+
+[3] Computing Health Index for each cycle...
+   Processing: none_mild
+   Processing: none_moderate
+   Processing: none_severe
+   Processing: payload_mild
+   Processing: payload_moderate
+   Processing: payload_severe
+   Processing: friction_mild
+   Processing: friction_moderate
+   Processing: friction_severe
+   Processing: contact_mild
+   Processing: contact_moderate
+   Processing: contact_severe
+   Processing: drift_mild
+   Processing: drift_moderate
+   Processing: drift_severe
+
+[4] Generating Health Index plots...
+   ✅ Health Index curves saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/health_index/fig_health_index_curves.png
+
+[5] Generating payload severity-dependence plot...
+   ✅ Payload severity plot saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/health_index/fig_payload_severity_dependence.png
+
+[6] Saving HI data...
+   ✅ Summary saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/health_index/health_index_summary.csv
+
+======================================================================
+✅ HEALTH INDEX COMPUTATION COMPLETE
+======================================================================

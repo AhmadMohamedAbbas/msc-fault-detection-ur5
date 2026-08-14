@@ -1,0 +1,94 @@
+Using device: cuda
+
+[1] Loading data and filtering to shared classes...
+   Simulation (train): 86934 windows
+   Real (test):        50055 windows
+   Classes: ['drift', 'none', 'payload']
+   X_seq_sim shape: (86934, 125, 30)
+   X_seq_real shape: (50055, 125, 30)
+   Fusion features: 30
+
+======================================================================
+[2] Running without CORAL...
+======================================================================
+
+Seed 0:
+   Transfer F1: 0.5397
+
+Seed 1:
+   Transfer F1: 0.5115
+
+Seed 2:
+   Transfer F1: 0.4770
+
+Seed 3:
+   Transfer F1: 0.4691
+
+Seed 4:
+   Transfer F1: 0.4710
+
+======================================================================
+[3] Running with CORAL...
+======================================================================
+   Applying CORAL to simulation features...
+
+Seed 0:
+   Transfer F1: 0.4665
+
+Seed 1:
+   Transfer F1: 0.5236
+
+Seed 2:
+   Transfer F1: 0.5380
+
+Seed 3:
+   Transfer F1: 0.5163
+
+Seed 4:
+   Transfer F1: 0.5043
+
+======================================================================
+CROSS-DOMAIN TRANSFER SUMMARY
+======================================================================
+
+Summary by condition:
+                mean       std       min       max  count
+condition                                                
+No CORAL    0.493678  0.030967  0.469103  0.539745      5
+With CORAL  0.509746  0.027088  0.466491  0.538021      5
+
+Per-seed results:
+condition  No CORAL  With CORAL
+seed                           
+0          0.539745    0.466491
+1          0.511520    0.523599
+2          0.476990    0.538021
+3          0.469103    0.516306
+4          0.471033    0.504313
+
+======================================================================
+COMPARISON AGAINST XGBoost (Cross-Domain)
+======================================================================
+
+XGBoost (No CORAL):  0.5850
+CNN-LSTM (No CORAL): 0.4937 ± 0.0310
+Difference:          -0.0913
+
+XGBoost (With CORAL): 0.4690
+CNN-LSTM (With CORAL): 0.5097 ± 0.0271
+Difference:            +0.0407
+
+Best CNN-LSTM condition: With CORAL
+Best CNN-LSTM mean:       0.5097
+
+⚠️ CNN-LSTM does NOT beat XGBoost on cross-domain transfer.
+   CNN-LSTM: 0.5097 vs XGBoost: 0.5850
+   Gap: 0.0753
+
+[4] Saving results...
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/stabilized_crossdomain_transfer.csv
+   ✅ Summary saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/stabilized_crossdomain_transfer_summary.txt
+
+======================================================================
+✅ CROSS-DOMAIN TRANSFER COMPLETE
+======================================================================

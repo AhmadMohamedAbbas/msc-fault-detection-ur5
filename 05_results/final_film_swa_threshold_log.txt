@@ -1,0 +1,92 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Features: 144
+   Train batches: 1809
+   Val batches: 396
+   Test batches: 186
+
+[1] Training with Stochastic Weight Averaging (SWA)...
+   Parameters: 170,853
+Epoch 1: train_loss=0.3224, val_loss=0.2569, val_f1=0.7341, lr=0.000500
+Epoch 10: train_loss=0.2331, val_loss=0.2390, val_f1=0.7406, lr=0.000452
+Epoch 20: train_loss=0.2250, val_loss=0.2337, val_f1=0.7649, lr=0.000327
+Epoch 30: train_loss=0.2163, val_loss=0.2489, val_f1=0.7636, lr=0.000173
+Epoch 40: train_loss=0.2022, val_loss=0.2298, val_f1=0.7874, lr=0.000050
+Epoch 50: train_loss=0.2022, val_loss=0.2325, val_f1=0.7877, lr=0.000050
+
+✅ Best SWA model val F1: 0.7880
+
+[2] Optimizing decision thresholds on validation set...
+
+   Optimal thresholds by class:
+         contact: 0.4467 (F1: 0.5459)
+           drift: 0.9810 (F1: 0.9926)
+        friction: 0.3400 (F1: 0.6050)
+            none: 0.1519 (F1: 0.9380)
+         payload: 0.0795 (F1: 0.9395)
+
+[3] Test Results with SWA + Threshold Optimization:
+   Macro F1: 0.7727
+   Accuracy: 0.8827
+
+[4] Standard Evaluation (argmax) for comparison:
+   Macro F1: 0.7933
+   Accuracy: 0.8722
+
+[5] Per-class breakdown with thresholds:
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     contact       0.89      0.21      0.34      1696
+       drift       1.00      0.99      0.99      4317
+    friction       0.47      0.98      0.63      2124
+        none       0.99      0.89      0.94     11622
+     payload       0.92      0.99      0.95      3995
+
+    accuracy                           0.88     23754
+   macro avg       0.85      0.81      0.77     23754
+weighted avg       0.93      0.88      0.88     23754
+
+
+[6] Standard Evaluation (argmax) Classification Report:
+              precision    recall  f1-score   support
+
+     contact       0.53      0.59      0.56      1696
+       drift       1.00      0.99      0.99      4317
+    friction       0.45      0.67      0.54      2124
+        none       0.99      0.87      0.93     11622
+     payload       0.92      0.99      0.95      3995
+
+    accuracy                           0.87     23754
+   macro avg       0.78      0.82      0.79     23754
+weighted avg       0.90      0.87      0.88     23754
+
+
+======================================================================
+FINAL COMPARISON WITH XGBoost
+======================================================================
+XGBoost (reference): 0.844
+v5 FiLM + SWA + Threshold: 0.7727 (Gap: 0.0713)
+v5 FiLM + SWA (standard argmax): 0.7933 (Gap: 0.0507)
+
+Improvement over original v5: +-0.0356
+
+[7] Saving results...
+✅ Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/final_film_swa_threshold_results.csv
+✅ Model saved to: /home/ahmad/Projects/msc-fault-detection-ur5/04_models/film_swa_final.pt
+✅ Thresholds saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/film_thresholds.txt
+
+======================================================================
+✅ TEST COMPLETE
+======================================================================
+
+======================================================================
+FINAL SUMMARY
+======================================================================
+Best Model: v5 FiLM + SWA + Threshold Optimization
+Macro F1: 0.7727
+Accuracy: 0.8827
+Gap to XGBoost: 0.0713
+======================================================================

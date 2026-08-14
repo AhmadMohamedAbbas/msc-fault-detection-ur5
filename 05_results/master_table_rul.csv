@@ -1,0 +1,4 @@
+Metric,Value
+RMSE (Normalized),0.291
+MAE (Normalized),0.247
+Test Samples,158.0

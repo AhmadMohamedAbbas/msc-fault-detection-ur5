@@ -1,0 +1,6 @@
+Fault Type,Mean HI,Min HI,Final HI
+None (Healthy),0.898,0.804,0.999
+Payload,0.132,0.001,0.0
+Friction,0.116,0.002,0.0
+Contact,0.263,0.001,0.001
+Drift,0.026,0.0,0.0

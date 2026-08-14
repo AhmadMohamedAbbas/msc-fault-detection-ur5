@@ -1,0 +1,145 @@
+feature,family,F,p,global_rank,significant
+j4_eff_rms,1 - Time-domain,29512.943796356984,0.0,1,True
+j3_eff_rms,1 - Time-domain,26570.323943381263,0.0,2,True
+te_j3_max_abs,3 - Tracking error (novel),24705.677780235594,0.0,3,True
+j2_eff_rms,1 - Time-domain,23770.658746027213,0.0,4,True
+te_j4_max_abs,3 - Tracking error (novel),21022.80325434382,0.0,5,True
+te_j3_rms,3 - Tracking error (novel),20532.431938843958,0.0,6,True
+te_j5_max_abs,3 - Tracking error (novel),20494.152963803033,0.0,7,True
+te_j0_max_abs,3 - Tracking error (novel),20485.105566079856,0.0,8,True
+te_j4_rms,3 - Tracking error (novel),17864.141553016398,0.0,9,True
+te_j5_rms,3 - Tracking error (novel),17621.541613370897,0.0,10,True
+te_j0_rms,3 - Tracking error (novel),17547.57190415035,0.0,11,True
+j1_eff_rms,1 - Time-domain,15007.913097420193,0.0,12,True
+te_j1_max_abs,3 - Tracking error (novel),13928.537757594271,0.0,13,True
+te_j1_rms,3 - Tracking error (novel),13397.08710587071,0.0,14,True
+j2_eff_spec_ent,2 - Frequency-domain,12261.292849144174,0.0,15,True
+j4_eff_spec_ent,2 - Frequency-domain,11263.125470855639,0.0,16,True
+j1_eff_spec_ent,2 - Frequency-domain,11008.065734897938,0.0,17,True
+te_j3_std,3 - Tracking error (novel),10827.131444217064,0.0,18,True
+j4_vel_std,1 - Time-domain,10392.837115858834,0.0,19,True
+te_j4_std,3 - Tracking error (novel),10344.94996983383,0.0,20,True
+te_j0_std,3 - Tracking error (novel),10118.457950218304,0.0,21,True
+te_j5_std,3 - Tracking error (novel),9965.904457944327,0.0,22,True
+te_j2_max_abs,3 - Tracking error (novel),8942.547051383859,0.0,23,True
+te_j2_rms,3 - Tracking error (novel),8853.703494561638,0.0,24,True
+j3_eff_spec_ent,2 - Frequency-domain,8605.844009253598,0.0,25,True
+j5_eff_spec_ent,2 - Frequency-domain,8431.305578478448,0.0,26,True
+j0_eff_spec_ent,2 - Frequency-domain,8152.2765967429195,0.0,27,True
+j0_vel_std,1 - Time-domain,8036.822201105255,0.0,28,True
+j3_vel_std,1 - Time-domain,7425.731379198575,0.0,29,True
+j1_vel_std,1 - Time-domain,6718.227858212128,0.0,30,True
+j5_vel_std,1 - Time-domain,5734.1161001163455,0.0,31,True
+j3_eff_std,1 - Time-domain,5126.4687741026255,0.0,32,True
+te_j1_std,3 - Tracking error (novel),4712.653734871529,0.0,33,True
+j2_vel_std,1 - Time-domain,3928.82722920436,0.0,34,True
+j0_vel_rms,1 - Time-domain,3637.6217520205105,0.0,35,True
+j4_vel_rms,1 - Time-domain,3630.446995619359,0.0,36,True
+j3_eff_band_high,2 - Frequency-domain,3287.093426534341,0.0,37,True
+te_j2_std,3 - Tracking error (novel),3226.9587781560435,0.0,38,True
+j3_vel_rms,1 - Time-domain,3061.9893402088974,0.0,39,True
+j1_vel_rms,1 - Time-domain,2864.1736112658978,0.0,40,True
+j3_eff_band_low,2 - Frequency-domain,2857.542282566343,0.0,41,True
+j4_eff_std,1 - Time-domain,2760.4565839383404,0.0,42,True
+ee_pitch_std,5 - End-effector pose,2500.6809935196447,0.0,43,True
+ee_pitch_range,5 - End-effector pose,2479.2672142838987,0.0,44,True
+j0_pos_std,1 - Time-domain,2447.768102478177,0.0,45,True
+j4_pos_std,1 - Time-domain,2414.4664826271555,0.0,46,True
+j2_eff_std,1 - Time-domain,2386.6469433250013,0.0,47,True
+ee_y_std,5 - End-effector pose,2217.003894245752,0.0,48,True
+ee_y_range,5 - End-effector pose,2193.4636307434052,0.0,49,True
+j5_vel_rms,1 - Time-domain,2186.4358639731663,0.0,50,True
+ee_z_range,5 - End-effector pose,2159.3944519065476,0.0,51,True
+j1_eff_std,1 - Time-domain,2121.3849699453554,0.0,52,True
+ee_z_std,5 - End-effector pose,2116.082693280422,0.0,53,True
+j3_pos_std,1 - Time-domain,2055.975539766458,0.0,54,True
+j1_pos_std,1 - Time-domain,2019.4901779638728,0.0,55,True
+ee_roll_range,5 - End-effector pose,2010.3729681139355,0.0,56,True
+ee_roll_std,5 - End-effector pose,2007.7771719352315,0.0,57,True
+ee_yaw_std,5 - End-effector pose,1975.1537795557358,0.0,58,True
+ee_yaw_range,5 - End-effector pose,1931.2661110506242,0.0,59,True
+j2_eff_band_high,2 - Frequency-domain,1672.8339118751376,0.0,60,True
+j2_vel_rms,1 - Time-domain,1647.8744657855823,0.0,61,True
+j5_eff_kurt,1 - Time-domain,1538.23507669546,0.0,62,True
+j5_pos_std,1 - Time-domain,1502.5597169279056,0.0,63,True
+j0_eff_std,1 - Time-domain,1471.7914537947252,0.0,64,True
+j0_eff_rms,1 - Time-domain,1422.101675811625,0.0,65,True
+j1_eff_skew,1 - Time-domain,1300.579679253017,0.0,66,True
+j1_eff_band_high,2 - Frequency-domain,1236.6253412230083,0.0,67,True
+j2_pos_std,1 - Time-domain,1224.4433900751815,0.0,68,True
+j0_eff_kurt,1 - Time-domain,1165.7611059745366,0.0,69,True
+te_j0_vs_others_ratio,3 - Tracking error (novel),1102.2782276937996,0.0,70,True
+ee_x_std,5 - End-effector pose,1049.0572951888919,0.0,71,True
+j5_eff_skew,1 - Time-domain,1023.9950225374943,0.0,72,True
+ee_x_range,5 - End-effector pose,1003.5553375581553,0.0,73,True
+j5_eff_std,1 - Time-domain,985.7968469209095,0.0,74,True
+j3_eff_band_mid,2 - Frequency-domain,982.1646076129948,0.0,75,True
+j5_eff_rms,1 - Time-domain,946.1318117556035,0.0,76,True
+j4_eff_band_high,2 - Frequency-domain,765.9853169100867,0.0,77,True
+j4_eff_kurt,1 - Time-domain,761.9942047307193,0.0,78,True
+te_j1_vs_others_ratio,3 - Tracking error (novel),729.9529458368048,0.0,79,True
+te_j5_vs_others_ratio,3 - Tracking error (novel),717.8962958516689,0.0,80,True
+j4_eff_skew,1 - Time-domain,693.7730219662717,0.0,81,True
+j1_eff_kurt,1 - Time-domain,689.6507408697865,0.0,82,True
+j1_eff_band_low,2 - Frequency-domain,628.606419654314,0.0,83,True
+j2_eff_band_low,2 - Frequency-domain,620.4252668339092,0.0,84,True
+j5_eff_band_low,2 - Frequency-domain,613.3821980721026,0.0,85,True
+j4_eff_band_low,2 - Frequency-domain,606.6467498790744,0.0,86,True
+j0_eff_band_low,2 - Frequency-domain,604.9046971140208,0.0,87,True
+j3_eff_kurt,1 - Time-domain,572.4354026534687,0.0,88,True
+te_j3_vs_others_ratio,3 - Tracking error (novel),559.6537563949628,0.0,89,True
+j5_eff_band_high,2 - Frequency-domain,552.8816530244078,0.0,90,True
+j0_eff_skew,1 - Time-domain,526.1734390250285,0.0,91,True
+j2_eff_skew,1 - Time-domain,518.9021360535145,0.0,92,True
+j1_eff_band_mid,2 - Frequency-domain,510.729346096717,0.0,93,True
+j2_eff_kurt,1 - Time-domain,488.10411989159417,0.0,94,True
+j4_eff_band_mid,2 - Frequency-domain,470.7014896262035,0.0,95,True
+j5_eff_band_mid,2 - Frequency-domain,468.49366010159184,0.0,96,True
+j0_eff_band_high,2 - Frequency-domain,462.96889757269105,0.0,97,True
+j2_eff_band_mid,2 - Frequency-domain,451.5041936140177,0.0,98,True
+te_j4_vs_others_ratio,3 - Tracking error (novel),445.24572508215863,0.0,99,True
+j0_eff_band_mid,2 - Frequency-domain,418.70425429869675,0.0,100,True
+te_j2_vs_others_ratio,3 - Tracking error (novel),312.3090616974551,9.755152199135706e-268,101,True
+j5_pos_kurt,1 - Time-domain,121.78723025188708,6.720796096128074e-104,102,True
+j1_vel_kurt,1 - Time-domain,110.7072460538052,2.3520949725506425e-94,103,True
+j5_vel_kurt,1 - Time-domain,103.95136023195134,1.550797641142683e-88,104,True
+j5_vel_skew,1 - Time-domain,100.49211861168642,1.479014276879083e-85,105,True
+j3_eff_skew,1 - Time-domain,97.25785793700561,9.025686768393564e-83,106,True
+j2_pos_kurt,1 - Time-domain,82.17286231077762,8.805123901552451e-70,107,True
+j1_vel_skew,1 - Time-domain,70.31545924701597,1.4112099303142938e-59,108,True
+ee_y_mean,5 - End-effector pose,68.03398216060886,1.2951000099240714e-57,109,True
+ee_pitch_mean,5 - End-effector pose,62.38423617593183,9.358432638790515e-53,110,True
+j0_vel_skew,1 - Time-domain,57.00206948684014,3.959225920357263e-48,111,True
+j2_vel_kurt,1 - Time-domain,50.44318677683397,1.7038740878380692e-42,112,True
+ee_yaw_mean,5 - End-effector pose,48.527437339472435,7.515419092805265e-41,113,True
+j3_pos_kurt,1 - Time-domain,47.46124925649086,6.179498203512554e-40,114,True
+j1_pos_kurt,1 - Time-domain,45.94268641677087,1.2412702260422792e-38,115,True
+te_j0_kurt,3 - Tracking error (novel),43.734590387808716,9.720295433020849e-37,116,True
+te_j4_kurt,3 - Tracking error (novel),43.71685770583961,1.0066640794546753e-36,117,True
+te_j1_kurt,3 - Tracking error (novel),42.781731359456906,6.377247964412351e-36,118,True
+te_j3_kurt,3 - Tracking error (novel),42.41392391958033,1.3180512962299848e-35,119,True
+j4_pos_kurt,1 - Time-domain,40.420269664395015,6.737093384263884e-34,120,True
+j0_pos_kurt,1 - Time-domain,39.87584124342256,1.9719123125009096e-33,121,True
+j0_vel_kurt,1 - Time-domain,36.530018479330636,1.4442775850647397e-30,122,True
+te_j5_kurt,3 - Tracking error (novel),36.307645770154,2.238431222044235e-30,123,True
+j4_vel_kurt,1 - Time-domain,33.923647996853525,2.449522491013684e-28,124,True
+te_j2_kurt,3 - Tracking error (novel),33.783660085172876,3.226728947151134e-28,125,True
+j5_pos_skew,1 - Time-domain,31.256198981641347,4.6599504744512034e-26,126,True
+j3_pos_skew,1 - Time-domain,27.694407410330474,5.097149041220516e-23,127,True
+j0_pos_rms,1 - Time-domain,26.04909926359094,1.2852815196198464e-21,128,True
+ee_x_mean,5 - End-effector pose,25.60405879082854,3.075196143473303e-21,129,True
+j3_vel_kurt,1 - Time-domain,24.852063830003832,1.3421162867135687e-20,130,True
+j4_pos_skew,1 - Time-domain,23.312295031066213,2.734675953612975e-19,131,True
+j0_pos_skew,1 - Time-domain,22.675376344899522,9.504265485676566e-19,132,True
+j4_pos_rms,1 - Time-domain,22.029658740429515,3.358015505219591e-18,133,True
+j2_pos_rms,1 - Time-domain,18.439378707264847,3.690012797499916e-15,134,True
+j4_vel_skew,1 - Time-domain,17.959617311699414,9.383035728364771e-15,135,True
+j5_pos_rms,1 - Time-domain,17.431188525221167,2.620850427716034e-14,136,True
+j1_pos_rms,1 - Time-domain,14.06759016891405,1.7711413277936926e-11,137,True
+ee_z_mean,5 - End-effector pose,12.073596320955941,8.232419906225358e-10,138,True
+j3_vel_skew,1 - Time-domain,9.76859288974956,6.744542113589512e-08,139,True
+ee_roll_mean,5 - End-effector pose,9.153341064250608,2.169468008893362e-07,140,True
+j3_pos_rms,1 - Time-domain,6.5294363922577325,2.9999055062375112e-05,141,True
+j2_pos_skew,1 - Time-domain,5.360472091714435,0.000258986065430721,142,True
+j2_vel_skew,1 - Time-domain,3.9990030543071073,0.0030258306399292105,143,False
+j1_pos_skew,1 - Time-domain,1.7906473404721572,0.1275495867953683,144,False

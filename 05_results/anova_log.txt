@@ -1,0 +1,75 @@
+======================================================================
+RECOMPUTING ANOVA (FINAL – 144 FEATURES)
+======================================================================
+
+[1] Loading corrected 144-feature dataset...
+   Total rows: 164821
+   Simulation rows: 114766
+   Features: 144
+
+   Feature family distribution:
+      1 - Time-domain: 72
+      2 - Frequency-domain: 24
+      3 - Tracking error (novel): 30
+      5 - End-effector pose: 18
+
+[2] Running ANOVA per feature (simulation only, 144 features)...
+   Fault classes: <ArrowStringArray>
+['contact', 'drift', 'friction', 'payload', 'none']
+Length: 5, dtype: str
+   Bonferroni alpha: 0.000347
+
+[3] Per-family summary (Table 4.5 equivalent – 144 features):
+
+                    Family  Features Significant                       Best feature Median F
+           1 - Time-domain        72    70 (97%)       j4_eff_rms (rank 1, F=29513)      692
+      2 - Frequency-domain        24   24 (100%) j2_eff_spec_ent (rank 15, F=12261)      697
+3 - Tracking error (novel)        30   30 (100%)    te_j3_max_abs (rank 3, F=24706)     8898
+     5 - End-effector pose        18   18 (100%)     ee_pitch_std (rank 43, F=2501)     1953
+
+[4] Top 20 features overall:
+ global_rank         feature                     family     F
+           1      j4_eff_rms            1 - Time-domain 29513
+           2      j3_eff_rms            1 - Time-domain 26570
+           3   te_j3_max_abs 3 - Tracking error (novel) 24706
+           4      j2_eff_rms            1 - Time-domain 23771
+           5   te_j4_max_abs 3 - Tracking error (novel) 21023
+           6       te_j3_rms 3 - Tracking error (novel) 20532
+           7   te_j5_max_abs 3 - Tracking error (novel) 20494
+           8   te_j0_max_abs 3 - Tracking error (novel) 20485
+           9       te_j4_rms 3 - Tracking error (novel) 17864
+          10       te_j5_rms 3 - Tracking error (novel) 17622
+          11       te_j0_rms 3 - Tracking error (novel) 17548
+          12      j1_eff_rms            1 - Time-domain 15008
+          13   te_j1_max_abs 3 - Tracking error (novel) 13929
+          14       te_j1_rms 3 - Tracking error (novel) 13397
+          15 j2_eff_spec_ent       2 - Frequency-domain 12261
+          16 j4_eff_spec_ent       2 - Frequency-domain 11263
+          17 j1_eff_spec_ent       2 - Frequency-domain 11008
+          18       te_j3_std 3 - Tracking error (novel) 10827
+          19      j4_vel_std            1 - Time-domain 10393
+          20       te_j4_std 3 - Tracking error (novel) 10345
+
+[5] Combined-dataset ANOVA (144 features, all sources)...
+   Bonferroni alpha: 0.000347
+   Significant features: 142/144
+
+   Top 10 combined features (all sources):
+ rank       feature            F
+    1 te_j4_max_abs 42868.692280
+    2 te_j0_max_abs 42330.324693
+    3 te_j3_max_abs 39385.241579
+    4     te_j4_rms 35897.678577
+    5     te_j0_rms 35627.828094
+    6 te_j1_max_abs 35540.681104
+    7     te_j3_rms 33880.928323
+    8     te_j1_rms 30575.630972
+    9 te_j2_max_abs 27826.977063
+   10 te_j5_max_abs 26729.490584
+
+[6] Saving results...
+   ✅ Results saved to 05_results/
+
+======================================================================
+✅ ANOVA RECOMPUTATION COMPLETE
+======================================================================

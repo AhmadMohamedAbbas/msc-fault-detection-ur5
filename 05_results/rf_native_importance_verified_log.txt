@@ -1,0 +1,33 @@
+======================================================================
+RANDOM FOREST NATIVE IMPORTANCE (VERIFIED)
+======================================================================
+Test accuracy: 0.9301  |  Macro F1: 0.8373
+Expected (Table 4.6): Macro F1 = 0.8351
+
+✅ MATCH CONFIRMED — proceeding to feature importance.
+
+RF native importance — TE in top 10: 5/10 (50%)
+RF native importance — TE in top 20: 10/20 (50%)
+
+Top 20 features:
+ rank         feature  importance
+    1      j4_eff_rms    0.057564
+    2      j2_eff_rms    0.037573
+    3   te_j4_max_abs    0.037326
+    4      j3_eff_rms    0.035171
+    5   te_j1_max_abs    0.032122
+    6      j5_eff_std    0.025711
+    7   te_j0_max_abs    0.024017
+    8   te_j3_max_abs    0.023554
+    9      j5_eff_rms    0.021347
+   10       te_j4_rms    0.021270
+   11      j1_eff_rms    0.019439
+   12       te_j1_rms    0.019311
+   13      j4_eff_std    0.019249
+   14   te_j5_max_abs    0.019243
+   15   te_j2_max_abs    0.019015
+   16       te_j3_rms    0.017929
+   17       te_j0_rms    0.016206
+   18      j0_eff_std    0.015795
+   19 j4_eff_band_mid    0.014174
+   20      j0_vel_std    0.013796

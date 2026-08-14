@@ -1,0 +1,57 @@
+Using device: cuda
+
+[1] Loading corrected data...
+   Sequences: (164821, 125, 30)
+   Split A: train=115776, val=25291, test=23754
+
+[2] Running 6 ablation variants with stabilization...
+
+--- Variant: full_model ---
+   Epoch 1: train_loss=0.4205, val_loss=0.3170, val_f1=0.7567
+   Epoch 20: train_loss=0.2496, val_loss=0.2749, val_f1=0.7803
+   Epoch 40: train_loss=0.2282, val_loss=0.2437, val_f1=0.7677
+   Epoch 60: train_loss=0.1958, val_loss=0.2214, val_f1=0.7871
+   Macro F1 = 0.8052 (30 raw, 144 fusion)
+
+--- Variant: no_te_anywhere ---
+   Epoch 1: train_loss=0.5990, val_loss=0.4651, val_f1=0.6847
+   Epoch 20: train_loss=0.3418, val_loss=0.3601, val_f1=0.7228
+   Epoch 40: train_loss=0.3066, val_loss=0.3356, val_f1=0.7602
+   Epoch 60: train_loss=0.2582, val_loss=0.2918, val_f1=0.7644
+   Macro F1 = 0.7794 (24 raw, 114 fusion)
+
+--- Variant: te_raw_only ---
+   Epoch 1: train_loss=0.4771, val_loss=0.3218, val_f1=0.7434
+   Epoch 20: train_loss=0.2509, val_loss=0.2631, val_f1=0.7747
+   Epoch 40: train_loss=0.2343, val_loss=0.2484, val_f1=0.7754
+   Epoch 60: train_loss=0.1977, val_loss=0.2187, val_f1=0.7905
+   Macro F1 = 0.8009 (30 raw, 114 fusion)
+
+--- Variant: te_fusion_only ---
+   Epoch 1: train_loss=0.4273, val_loss=0.3449, val_f1=0.7406
+   Epoch 20: train_loss=0.2483, val_loss=0.2658, val_f1=0.7724
+   Epoch 40: train_loss=0.2322, val_loss=0.2381, val_f1=0.7800
+   Macro F1 = 0.7808 (24 raw, 144 fusion)
+
+--- Variant: no_eepose_anywhere ---
+   Epoch 1: train_loss=0.4269, val_loss=0.3206, val_f1=0.7385
+   Epoch 20: train_loss=0.2493, val_loss=0.2816, val_f1=0.7624
+   Epoch 40: train_loss=0.2307, val_loss=0.2511, val_f1=0.7696
+   Epoch 60: train_loss=0.1947, val_loss=0.2196, val_f1=0.7946
+   Macro F1 = 0.8127 (24 raw, 126 fusion)
+
+--- Variant: no_te_no_eepose ---
+   Epoch 1: train_loss=0.5910, val_loss=0.4738, val_f1=0.6849
+   Epoch 20: train_loss=0.3515, val_loss=0.3588, val_f1=0.7212
+   Epoch 40: train_loss=0.3094, val_loss=0.3193, val_f1=0.7680
+   Epoch 60: train_loss=0.2545, val_loss=0.2863, val_f1=0.7729
+   Macro F1 = 0.7926 (18 raw, 96 fusion)
+
+[3] Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/table_4_9_ablation_study_stabilized.csv
+           variant  n_channels  n_fusion_features  macro_f1  delta_vs_full
+        full_model          30                144  0.805161       0.000000
+    no_te_anywhere          24                114  0.779410      -0.025751
+       te_raw_only          30                114  0.800875      -0.004286
+    te_fusion_only          24                144  0.780826      -0.024334
+no_eepose_anywhere          24                126  0.812707       0.007546
+   no_te_no_eepose          18                 96  0.792596      -0.012565

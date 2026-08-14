@@ -1,0 +1,2 @@
+model,macro_f1,accuracy
+CNN-LSTM (Weighted Sampler),0.7816348116228898,0.8729056158962701

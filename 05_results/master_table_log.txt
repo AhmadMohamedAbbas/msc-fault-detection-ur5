@@ -1,0 +1,95 @@
+======================================================================
+MASTER TABLE – FINAL RESULTS
+======================================================================
+
+[1] In-Domain Performance (Split A):
+                Model  Macro F1    Std
+              XGBoost    0.8444 0.0016
+        Random Forest    0.8351 0.0016
+                 k-NN    0.7979 0.0012
+                  SVM    0.7853 0.0002
+CNN-LSTM (Stabilized)    0.7951 0.0046
+            LSTM-Only    0.7819 0.0072
+             Ensemble    0.8480 0.0009
+
+[2] Cross-Domain Transfer (Split B – Sim→Real):
+                       Model  Transfer F1   Std
+          XGBoost (No CORAL)        0.585 0.000
+        XGBoost (With CORAL)        0.469 0.000
+         CNN-LSTM (No CORAL)        0.494 0.031
+       CNN-LSTM (With CORAL)        0.510 0.027
+         Random Forest (Raw)        0.391 0.000
+Random Forest (+Domain Norm)        0.518 0.000
+      Random Forest (+CORAL)        0.407 0.000
+
+[3] Calibration (ECE):
+        Model  Accuracy    ECE Calibration Status
+      XGBoost    0.9334 0.0046          Excellent
+Random Forest    0.9301 0.0104               Good
+     Ensemble    0.9360 0.0308               Good
+
+[4] Health Index Summary:
+    Fault Type  Mean HI       Min HI  Final HI
+None (Healthy) 0.897822 4.981187e-01  0.998798
+       Payload 0.034508 2.080385e-06  0.003618
+      Friction 0.258038 1.688518e-04  0.100775
+       Contact 0.170150 3.335686e-06  0.052008
+         Drift 0.108672 5.222526e-07  0.106155
+   ✅ RUL results loaded from /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul_synthetic/rul_synthetic_results.csv
+
+[5] RUL Regression (Synthetic Trajectories, Leakage-Safe):
+           Metric          Value
+RMSE (Normalized)        0.25613
+ MAE (Normalized)       0.221672
+     Test Samples            155
+  Test Fault Type Drift (Unseen)
+
+[6] Tracking Error Features – 4-Way Ranking (Top 15):
+      Feature  ANOVA Rank  RF Importance Rank  XGBoost Importance Rank  SHAP (XGBoost) Rank  SHAP (CNN-LSTM) Rank  Avg Rank
+te_j4_max_abs         1.0                 3.0                      1.0                  NaN                   2.0      1.75
+  j4_pos_kurt         NaN                 NaN                      3.0                  NaN                   NaN      3.00
+te_j0_max_abs         2.0                 7.0                      5.0                  3.0                   3.0      4.00
+te_j3_max_abs         3.0                 8.0                      2.0                  NaN                   5.0      4.50
+   j4_eff_rms        13.0                 1.0                      4.0                  1.0                   NaN      4.75
+   j3_eff_rms        17.0                 4.0                      7.0                  2.0                   NaN      7.50
+   j5_eff_std         NaN                 6.0                     12.0                  5.0                   NaN      7.67
+   j4_eff_std         NaN                13.0                      6.0                  4.0                   NaN      7.67
+   j2_eff_rms         NaN                 2.0                     14.0                  NaN                   NaN      8.00
+    te_j4_rms         4.0                10.0                     10.0                  NaN                   NaN      8.00
+    te_j3_std        16.0                 NaN                      NaN                  NaN                   1.0      8.50
+    te_j0_rms         5.0                17.0                      NaN                  NaN                   4.0      8.67
+te_j1_max_abs         6.0                 5.0                     15.0                  NaN                   NaN      8.67
+   j3_eff_std         NaN                 NaN                      9.0                  NaN                   NaN      9.00
+    te_j5_rms        12.0                 NaN                      8.0                  NaN                   NaN     10.00
+
+======================================================================
+FEATURE IMPORTANCE SUMMARY
+======================================================================
+Tracking error features in top 15: 8/15
+   te_j4_max_abs, te_j0_max_abs, te_j3_max_abs, te_j4_rms, te_j3_std, te_j0_rms, te_j1_max_abs, te_j5_rms
+
+Tracking error features in top 10: 4/10
+   te_j4_max_abs, te_j0_max_abs, te_j3_max_abs, te_j4_rms
+
+======================================================================
+FLAGSHIP MODEL DECISION
+======================================================================
+
+   🏆 FLAGSHIP: ENSEMBLE (XGBoost + CNN-LSTM)
+
+   Justification:
+   - Highest in-domain Macro F1: 0.8480 ± 0.0009
+   - Beats XGBoost in 10/10 seeds (p=0.00098)
+   - Highest accuracy: 0.9360
+   - Good calibration: ECE = 0.0308
+
+   XGBoost remains the strongest single model, but the ensemble
+   provides a small, statistically significant improvement.
+
+
+[7] Saving master table...
+   ✅ Master table saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/master_table_final.xlsx
+
+======================================================================
+✅ MASTER TABLE COMPLETE
+======================================================================

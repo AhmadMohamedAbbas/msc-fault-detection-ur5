@@ -1,0 +1,16 @@
+======================================================================
+FULL STATISTICAL COMPARISON (CORRECTED DATA)
+======================================================================
+
+Models: Random Forest, k-NN, SVM, XGBoost, LSTM-Only, CNN-LSTM
+
+Mean ± Std Macro F1:
+     Random Forest : 0.8351 ± 0.0016
+              k-NN : 0.7979 ± 0.0012
+               SVM : 0.7853 ± 0.0002
+           XGBoost : 0.8444 ± 0.0016
+         LSTM-Only : 0.7692 ± 0.0121
+          CNN-LSTM : 0.7745 ± 0.0104
+
+Friedman: χ²=46.4000, p=0.000000
+Best model: k-NN

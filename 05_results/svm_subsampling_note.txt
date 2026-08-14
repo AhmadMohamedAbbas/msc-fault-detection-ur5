@@ -1,0 +1,10 @@
+SVM Sub‑sampling Decision
+==========================
+Original training set size: 299,675 rows
+SMOTE applied: True
+Sub‑sampling threshold: 60,000 rows
+Target sub‑sample size: 30,000 rows
+Actual training set size used: 30,000 rows
+Sub‑sampling performed: Yes
+Reason: SVM training time scales quadratically with dataset size.
+This decision is documented in Section 4.4 of the dissertation.

@@ -1,0 +1,70 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+Full features: 144, TE features: 30
+
+======================================================================
+FiLM (v5) ARCHITECTURE TEST
+Feature-wise Linear Modulation + Stabilized Training
+======================================================================
+
+==================================================
+Testing: Baseline (LSTM + 30 TE)
+==================================================
+   Fusion features: 30
+   Parameters: 121,989
+Epoch 1: train_loss=0.3957, val_loss=0.3138, val_f1=0.6340, lr=0.000500
+Epoch 10: train_loss=0.2471, val_loss=0.2544, val_f1=0.7493, lr=0.000452
+Epoch 20: train_loss=0.2396, val_loss=0.2489, val_f1=0.7505, lr=0.000327
+Epoch 30: train_loss=0.2328, val_loss=0.2346, val_f1=0.7660, lr=0.000173
+Epoch 40: train_loss=0.2170, val_loss=0.2211, val_f1=0.7698, lr=0.000048
+Epoch 50: train_loss=0.2034, val_loss=0.2165, val_f1=0.7817, lr=0.000000
+Test Macro F1: 0.8063, Test Accuracy: 0.8916
+
+==================================================
+Testing: v4 (CNN-LSTM + StatPool + Full 144)
+==================================================
+   Fusion features: 144
+   Parameters: 170,917
+Epoch 1: train_loss=0.3196, val_loss=0.2548, val_f1=0.7258, lr=0.000500
+Epoch 10: train_loss=0.2338, val_loss=0.2395, val_f1=0.7554, lr=0.000452
+Epoch 20: train_loss=0.2245, val_loss=0.2507, val_f1=0.7550, lr=0.000327
+Epoch 30: train_loss=0.2163, val_loss=0.2813, val_f1=0.7677, lr=0.000173
+Epoch 40: train_loss=0.2023, val_loss=0.2592, val_f1=0.7717, lr=0.000048
+Epoch 50: train_loss=0.1894, val_loss=0.2513, val_f1=0.7841, lr=0.000000
+Test Macro F1: 0.8058, Test Accuracy: 0.8903
+
+==================================================
+Testing: v5 FiLM (CNN-LSTM + FiLM + Full 144)
+==================================================
+   Fusion features: 144
+   Parameters: 170,853
+Epoch 1: train_loss=0.3201, val_loss=0.2583, val_f1=0.7045, lr=0.000500
+Epoch 10: train_loss=0.2336, val_loss=0.2388, val_f1=0.7612, lr=0.000452
+Epoch 20: train_loss=0.2278, val_loss=0.2374, val_f1=0.7624, lr=0.000327
+Epoch 30: train_loss=0.2201, val_loss=0.2344, val_f1=0.7648, lr=0.000173
+Epoch 40: train_loss=0.2054, val_loss=0.2073, val_f1=0.7873, lr=0.000048
+Epoch 50: train_loss=0.1969, val_loss=0.2059, val_f1=0.7875, lr=0.000000
+Test Macro F1: 0.8083, Test Accuracy: 0.8924
+
+======================================================================
+SUMMARY
+======================================================================
+                               Model  Fusion Dim   Val F1  Test F1  Test Acc
+             Baseline (LSTM + 30 TE)          30 0.783394 0.806312  0.891555
+ v4 (CNN-LSTM + StatPool + Full 144)         144 0.786856 0.805798  0.890250
+v5 FiLM (CNN-LSTM + FiLM + Full 144)         144 0.788127 0.808322  0.892439
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/v5_film_results.csv
+
+======================================================================
+COMPARISON WITH XGBoost
+======================================================================
+XGBoost (reference): 0.844
+Baseline (LSTM + 30 TE)                 : 0.8063 (Gap: 0.0377)
+v4 (CNN-LSTM + StatPool + Full 144)     : 0.8058 (Gap: 0.0382)
+v5 FiLM (CNN-LSTM + FiLM + Full 144)    : 0.8083 (Gap: 0.0357)
+
+======================================================================
+TEST COMPLETE
+======================================================================

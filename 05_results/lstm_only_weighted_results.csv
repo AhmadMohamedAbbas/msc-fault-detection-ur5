@@ -1,0 +1,2 @@
+model,macro_f1,accuracy
+LSTM-Only (Weighted Sampler),0.7829726725242653,0.8657068283236508

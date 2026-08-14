@@ -1,0 +1,19 @@
+======================================================================
+GENERATING JOINT TRAJECTORY COMPARISON FIGURE
+======================================================================
+
+[1] Loading simulated UR5e data...
+   Loading simulation file: combined_sim_normal_payload1.0_speed075_trial012.h5
+
+[2] Loading AURSAD UR3e data...
+   Loading AURSAD pickle file: AURSAD.pkl
+   Total AURSAD rows loaded: 6249074
+   Sliced to first 2000 rows (single cycle) for visualization.
+   ✅ Detected position columns: ['target_q_0', 'target_q_1', 'target_q_2', 'target_q_3', 'target_q_4', 'target_q_5']
+
+[3] Generating figure...
+   ✅ Figure saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/fig_joint_trajectory_comparison.png
+
+======================================================================
+✅ FIGURE GENERATION COMPLETE
+======================================================================

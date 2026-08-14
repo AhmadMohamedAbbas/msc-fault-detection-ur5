@@ -1,0 +1,36 @@
+ANOVA Summary
+=============
+Total features tested: 171
+Significant features (Bonferroni): 168/171 (98%)
+Bonferroni threshold: p < 0.00029240
+
+Significant features by family:
+family
+1-time_domain       71
+2-freq              22
+3-tracking_error    30
+4-IMU_FT            27
+5-ee_pose           18
+
+Top 20 features:
+              feature        family       F_stat
+            ft_Ty_rms      4-IMU_FT 36507.041839
+            ft_Tx_rms      4-IMU_FT 30998.698246
+            ft_Fx_rms      4-IMU_FT 26460.865247
+            ft_Fy_rms      4-IMU_FT 16224.494802
+ft_Fx_max_peak_height      4-IMU_FT 16190.177788
+            ft_Fz_rms      4-IMU_FT 15792.209298
+ft_Fz_max_peak_height      4-IMU_FT  7929.901682
+           j4_eff_std 1-time_domain  7260.716792
+           j3_eff_std 1-time_domain  6898.980607
+            ft_Ty_std      4-IMU_FT  6631.730600
+ft_Fy_max_peak_height      4-IMU_FT  6538.746562
+           j4_eff_rms 1-time_domain  6336.086436
+           j0_eff_std 1-time_domain  6287.249134
+           j2_eff_std 1-time_domain  6148.468313
+           j0_eff_rms 1-time_domain  5979.992653
+           j1_eff_std 1-time_domain  5928.391466
+           j5_vel_std 1-time_domain  5338.916374
+            ft_Fz_std      4-IMU_FT  5112.844425
+      j3_eff_spec_ent        2-freq  4892.230784
+      j2_eff_spec_ent        2-freq  4875.437328

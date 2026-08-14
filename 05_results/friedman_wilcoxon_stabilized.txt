@@ -1,0 +1,17 @@
+Friedman test: stat=41.6000, p=0.000000
+Pairwise comparisons (Bonferroni-corrected):
+Random Forest vs k-NN: diff=+0.0372, p_corr=0.029297 -> SIGNIFICANT
+Random Forest vs SVM: diff=+0.0498, p_corr=0.029297 -> SIGNIFICANT
+Random Forest vs XGBoost: diff=-0.0092, p_corr=0.029297 -> SIGNIFICANT
+Random Forest vs LSTM-Only: diff=+0.0506, p_corr=0.029297 -> SIGNIFICANT
+Random Forest vs CNN-LSTM: diff=+0.0468, p_corr=0.029297 -> SIGNIFICANT
+k-NN vs SVM: diff=+0.0126, p_corr=0.029297 -> SIGNIFICANT
+k-NN vs XGBoost: diff=-0.0465, p_corr=0.029297 -> SIGNIFICANT
+k-NN vs LSTM-Only: diff=+0.0133, p_corr=0.029297 -> SIGNIFICANT
+k-NN vs CNN-LSTM: diff=+0.0096, p_corr=1.000000 -> NOT SIGNIFICANT
+SVM vs XGBoost: diff=-0.0591, p_corr=0.029297 -> SIGNIFICANT
+SVM vs LSTM-Only: diff=+0.0008, p_corr=1.000000 -> NOT SIGNIFICANT
+SVM vs CNN-LSTM: diff=-0.0030, p_corr=1.000000 -> NOT SIGNIFICANT
+XGBoost vs LSTM-Only: diff=+0.0598, p_corr=0.029297 -> SIGNIFICANT
+XGBoost vs CNN-LSTM: diff=+0.0561, p_corr=0.029297 -> SIGNIFICANT
+LSTM-Only vs CNN-LSTM: diff=-0.0038, p_corr=1.000000 -> NOT SIGNIFICANT

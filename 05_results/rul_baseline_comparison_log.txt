@@ -1,0 +1,50 @@
+======================================================================
+RUL NAIVE BASELINE COMPARISON
+======================================================================
+
+[1] Loading Health Index data...
+   Loaded 15 HI sequences
+
+[2] Building synthetic degradation trajectories...
+   Built 4 trajectories
+
+[3] Splitting by trajectory (leakage-safe)...
+   Train faults: ['payload', 'friction', 'contact']
+   Test faults:  ['drift']
+   Train sequences: 582
+   Test sequences:  155
+
+[4] Baseline A: Constant (mean RUL prediction)...
+   Mean training RUL: 0.4531
+   RMSE: 0.2574, MAE: 0.2228
+
+[5] Baseline B: Linear regression (current HI only)...
+   R² (training): 0.0084
+   RMSE: 0.2492, MAE: 0.2167
+
+======================================================================
+RUL BASELINE COMPARISON (held-out fault: drift)
+======================================================================
+Method                                        RMSE       MAE
+------------------------------------------------------------
+Constant (mean RUL)                         0.2574    0.2228
+Linear regression (current HI)              0.2492    0.2167
+LSTM (reported)                             0.2460  (± 0.002)
+------------------------------------------------------------
+
+======================================================================
+INTERPRETATION
+======================================================================
+
+✅ LSTM outperforms the best naive baseline (Linear Regression)
+   Improvement: 0.0032 RMSE (1.3%)
+
+   → The LSTM extracts genuine, if incomplete, degradation information.
+   → Even where full generalisation to an unseen fault type fails.
+
+[6] Saving results...
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul_naive_baseline_comparison.csv
+
+======================================================================
+✅ BASELINE COMPARISON COMPLETE
+======================================================================

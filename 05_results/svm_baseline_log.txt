@@ -1,0 +1,31 @@
+Original training set size: 115,374 rows
+After SMOTE: 299,675 training rows
+
+⚠️ Full training set size (299,675 rows) exceeds threshold.
+   SVM scales quadratically (O(n²)). Sub‑sampling to 30,000 rows.
+   This is a deliberate choice to keep training time reasonable.
+   Note: Sub‑sampling is documented in Section 4.4 of the dissertation.
+
+✅ New training set size: 30,000 rows.
+📊 Class distribution preserved.
+
+Running 5‑fold cross‑validation on training set...
+Cross‑validation time: 45s
+5‑fold CV accuracy: 0.773 +/- 0.003
+5‑fold CV macro F1:  0.772 +/- 0.002
+
+Training final SVM on full training set...
+Training time: 21s
+
+Test set -- Macro F1: 0.746, Precision: 0.728, Recall: 0.778
+Confusion matrix:
+ [[  957    12   833    88     3]
+ [   10  4266     3    72     0]
+ [  685     0  1479   117     1]
+ [  292     4   800 10589  1159]
+ [    6     1    96   123  3128]]
+
+✅ SVM baseline complete. Results saved.
+   Model: 04_models/svm_baseline.joblib
+   Confusion matrix: 05_results/svm_confusion_matrix.npy
+   Sub‑sampling note: 05_results/svm_subsampling_note.txt

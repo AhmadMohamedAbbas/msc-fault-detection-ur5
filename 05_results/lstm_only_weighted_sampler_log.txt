@@ -1,0 +1,47 @@
+======================================================================
+LSTM-ONLY TRAINING WITH WEIGHTED SAMPLER
+======================================================================
+✅ Loaded sequences: (164821, 125, 30)
+✅ Loaded Split A: train=115776, val=25291, test=23754
+✅ Loaded label map: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Using device: cuda
+
+[1] Creating data loaders with WeightedRandomSampler...
+   Class counts (train): {'contact': 9115, 'drift': 21286, 'friction': 10668, 'none': 59932, 'payload': 14775}
+   Train batches: 1809
+   Val batches:   396
+   Test batches:  186
+
+[2] Training LSTM-Only with Weighted Sampler...
+   Model parameters: 93,541
+   Epoch 0: train_loss=0.6272, val_loss=0.5531
+   Epoch 10: train_loss=0.4081, val_loss=0.4111
+   Epoch 20: train_loss=0.3952, val_loss=0.3760
+   Epoch 30: train_loss=0.3796, val_loss=0.3503
+   Epoch 40: train_loss=0.3746, val_loss=0.3505
+   Epoch 50: train_loss=0.3702, val_loss=0.3431
+✅ Best model saved to: /home/ahmad/Projects/msc-fault-detection-ur5/04_models/lstm_only_weighted_corrected.pt
+
+[3] Evaluating on test set...
+
+✅ Results:
+   Macro F1: 0.7830
+   Accuracy: 0.8657
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     contact       0.53      0.53      0.53      1696
+       drift       1.00      0.98      0.99      4317
+    friction       0.42      0.70      0.53      2124
+        none       1.00      0.87      0.93     11622
+     payload       0.93      0.95      0.94      3995
+
+    accuracy                           0.87     23754
+   macro avg       0.77      0.81      0.78     23754
+weighted avg       0.90      0.87      0.88     23754
+
+✅ Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/lstm_only_weighted_results.csv
+
+======================================================================
+✅ LSTM-ONLY TRAINING COMPLETE

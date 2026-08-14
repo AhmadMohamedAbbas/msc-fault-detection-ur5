@@ -1,0 +1,58 @@
+Epoch   0  train_loss=0.6039  val_loss=0.5546  val_acc=0.775
+Epoch   1  train_loss=0.4943  val_loss=0.4465  val_acc=0.807
+Epoch   2  train_loss=0.4579  val_loss=0.4133  val_acc=0.821
+Epoch   3  train_loss=0.4349  val_loss=0.3946  val_acc=0.843
+Epoch   4  train_loss=0.4137  val_loss=0.4006  val_acc=0.832
+Epoch   5  train_loss=0.4032  val_loss=0.4114  val_acc=0.829
+Epoch   6  train_loss=0.3951  val_loss=0.3785  val_acc=0.849
+Epoch   7  train_loss=0.3873  val_loss=0.3630  val_acc=0.860
+Epoch   8  train_loss=0.3944  val_loss=0.4180  val_acc=0.856
+Epoch   9  train_loss=0.3929  val_loss=0.3936  val_acc=0.835
+Epoch  10  train_loss=0.4019  val_loss=0.3853  val_acc=0.846
+Epoch  11  train_loss=0.3912  val_loss=0.3678  val_acc=0.864
+Epoch  12  train_loss=0.3828  val_loss=0.3573  val_acc=0.864
+Epoch  13  train_loss=0.3900  val_loss=0.3605  val_acc=0.857
+Epoch  14  train_loss=0.3811  val_loss=0.3811  val_acc=0.838
+Epoch  15  train_loss=0.3976  val_loss=0.3795  val_acc=0.838
+Epoch  16  train_loss=0.3819  val_loss=0.3550  val_acc=0.861
+Epoch  17  train_loss=0.3829  val_loss=0.3564  val_acc=0.863
+Epoch  18  train_loss=0.3753  val_loss=0.3634  val_acc=0.860
+Epoch  19  train_loss=0.3863  val_loss=0.3657  val_acc=0.868
+Epoch  20  train_loss=0.3858  val_loss=0.3545  val_acc=0.871
+Epoch  21  train_loss=0.3699  val_loss=0.3592  val_acc=0.853
+Epoch  22  train_loss=0.3732  val_loss=0.3660  val_acc=0.854
+Epoch  23  train_loss=0.3814  val_loss=0.4516  val_acc=0.844
+Epoch  24  train_loss=0.3745  val_loss=0.3731  val_acc=0.839
+Epoch  25  train_loss=0.3756  val_loss=0.3732  val_acc=0.847
+Epoch  26  train_loss=0.3690  val_loss=0.3636  val_acc=0.847
+Epoch  27  train_loss=0.3708  val_loss=0.3546  val_acc=0.861
+Epoch  28  train_loss=0.3753  val_loss=0.3552  val_acc=0.863
+Epoch  29  train_loss=0.3833  val_loss=0.3858  val_acc=0.851
+Epoch  30  train_loss=0.3673  val_loss=0.3619  val_acc=0.846
+Early stopping at epoch 30
+Best model saved to 04_models/cnn_lstm_full_fusion.pt
+
+=== Training variant: full_model ===
+full_model: macro F1 = 0.795 (30 raw channels, 144 fusion features)
+
+=== Training variant: no_te_anywhere ===
+no_te_anywhere: macro F1 = 0.766 (24 raw channels, 114 fusion features)
+
+=== Training variant: te_raw_only ===
+te_raw_only: macro F1 = 0.787 (30 raw channels, 114 fusion features)
+
+=== Training variant: te_fusion_only ===
+te_fusion_only: macro F1 = 0.789 (24 raw channels, 144 fusion features)
+
+=== Training variant: no_eepose_anywhere ===
+no_eepose_anywhere: macro F1 = 0.801 (24 raw channels, 126 fusion features)
+
+=== Training variant: no_te_no_eepose ===
+no_te_no_eepose: macro F1 = 0.758 (18 raw channels, 96 fusion features)
+           variant  n_channels  n_fusion_features  macro_f1  delta_vs_full
+        full_model          30                144  0.794883       0.000000
+    no_te_anywhere          24                114  0.765805      -0.029078
+       te_raw_only          30                114  0.786602      -0.008281
+    te_fusion_only          24                144  0.788653      -0.006230
+no_eepose_anywhere          24                126  0.800603       0.005720
+   no_te_no_eepose          18                 96  0.757548      -0.037335

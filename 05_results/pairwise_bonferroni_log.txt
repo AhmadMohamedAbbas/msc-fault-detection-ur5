@@ -1,0 +1,54 @@
+======================================================================
+RECOMPUTE PAIRWISE BONFERRONI TESTS (7 MODELS, 21 COMPARISONS)
+======================================================================
+
+[1] Total pairwise comparisons: 21
+    Bonferroni-corrected alpha: 0.002381
+
+[2] All pairwise comparisons (sorted by corrected p-value):
+----------------------------------------------------------------------
+                      pair     diff    p_raw   p_corr  significant
+       Ensemble vs XGBoost 0.003638 0.001953 0.041016         True
+         k-NN vs LSTM-Only 0.016046 0.001953 0.041016         True
+               k-NN vs SVM 0.012590 0.001953 0.041016         True
+Random Forest vs LSTM-Only 0.053296 0.001953 0.041016         True
+      Random Forest vs SVM 0.049840 0.001953 0.041016         True
+ Random Forest vs CNN-LSTM 0.037364 0.001953 0.041016         True
+     Random Forest vs k-NN 0.037250 0.001953 0.041016         True
+     CNN-LSTM vs LSTM-Only 0.015932 0.001953 0.041016         True
+            XGBoost vs SVM 0.059067 0.001953 0.041016         True
+      XGBoost vs LSTM-Only 0.062523 0.001953 0.041016         True
+           XGBoost vs k-NN 0.046477 0.001953 0.041016         True
+  XGBoost vs Random Forest 0.009227 0.001953 0.041016         True
+     Ensemble vs LSTM-Only 0.066161 0.001953 0.041016         True
+           Ensemble vs SVM 0.062705 0.001953 0.041016         True
+      Ensemble vs CNN-LSTM 0.050229 0.001953 0.041016         True
+          Ensemble vs k-NN 0.050115 0.001953 0.041016         True
+ Ensemble vs Random Forest 0.012865 0.001953 0.041016         True
+       XGBoost vs CNN-LSTM 0.046591 0.001953 0.041016         True
+           CNN-LSTM vs SVM 0.012476 0.003906 0.082031        False
+          k-NN vs CNN-LSTM 0.000114 0.322266 1.000000        False
+          SVM vs LSTM-Only 0.003456 0.275391 1.000000        False
+
+[3] Checking specific comparisons referenced in Section 4.6a:
+----------------------------------------------------------------------
+
+   XGBoost vs CNN-LSTM:
+      diff = 0.0466
+      p_corr = 0.041016
+      Significant? ✅ YES
+
+   CNN-LSTM vs LSTM-Only:
+      diff = 0.0159
+      p_corr = 0.041016
+      Significant? ✅ YES
+
+[4] Summary:
+    Significant comparisons: 18/21
+    Non-significant:         3/21
+
+✅ Results saved to 05_results/pairwise_bonferroni_7models.csv
+
+======================================================================
+✅ PAIRWISE BONFERRONI RECOMPUTATION COMPLETE
+======================================================================

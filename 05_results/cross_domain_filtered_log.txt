@@ -1,0 +1,38 @@
+Classes present in real test set: ['drift' 'none' 'payload']
+Simulation training set after filtering: 86934 rows
+Real test set after filtering: 50055 rows
+Class distribution in filtered real test set:
+  drift: 17297
+  none: 25575
+  payload: 7183
+
+Simulation (train) class distribution (filtered):
+  drift     : 11710
+  none      : 60047
+  payload   : 15177
+Sim-only imbalance ratio = 5.13 : 1
+After SMOTE: 180141 simulation training rows
+
+Training Random Forest on simulation-only data (180141 rows)...
+Random Forest: transfer macro F1 = 0.391, accuracy = 0.550, gap = +0.440
+
+Training k-NN on simulation-only data (180141 rows)...
+k-NN: transfer macro F1 = 0.616, accuracy = 0.712, gap = +0.174
+SVM: subsampling 180141 rows to 30000 (same rule as Task 4)
+
+Training SVM on simulation-only data (30000 rows)...
+SVM: transfer macro F1 = 0.499, accuracy = 0.696, gap = +0.247
+
+Saved: 05_results/cross_domain_transfer_filtered_summary.csv
+
+--- Per‑class breakdown for Random Forest (filtered) ---
+              precision    recall  f1-score   support
+
+       drift      0.455     0.968     0.619     17297
+        none      0.813     0.421     0.555     25575
+     payload      0.000     0.000     0.000      7183
+
+    accuracy                          0.550     50055
+   macro avg      0.423     0.463     0.391     50055
+weighted avg      0.573     0.550     0.497     50055
+

@@ -1,0 +1,6 @@
+Wilcoxon tests (stabilized)
+Test A (Fusion): W=27.0, p=0.53906
+Test B (TE contribution): W=55.0, p=0.00098
+Full mean: 0.8029 ± 0.0048
+TE-raw-only mean: 0.8029 ± 0.0035
+No-TE mean: 0.7858 ± 0.0053

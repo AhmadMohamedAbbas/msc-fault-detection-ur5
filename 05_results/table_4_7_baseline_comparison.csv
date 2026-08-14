@@ -1,0 +1,5 @@
+Model,Notes,Macro F1,Precision,Recall,"Transfer F1 (3-class, sim→real)"
+Random Forest,"200 trees, SMOTE",0.831,0.829,0.833,0.3912470092545078
+SVM,"RBF, SMOTE, subsampled to 30k rows",0.746,0.728,0.778,0.4993454553831679
+k-NN,"k=5, SMOTE",0.79,0.776,0.808,0.6161632666109266
+Autoencoder,"binary anomaly, AUC-ROC=0.811 (Youden threshold)",,,,

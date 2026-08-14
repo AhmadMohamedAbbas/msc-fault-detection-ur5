@@ -1,0 +1,50 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+
+======================================================================
+LSTM-Only with Stabilization (5 seeds)
+======================================================================
+
+Seed 42...
+   Epoch 1: train_loss=0.5413, val_loss=0.4576, val_f1=0.7002
+   Epoch 20: train_loss=0.2634, val_loss=0.2959, val_f1=0.7694
+   Epoch 40: train_loss=0.2504, val_loss=0.2644, val_f1=0.7766
+   Epoch 60: train_loss=0.2170, val_loss=0.2399, val_f1=0.7717
+Test F1: 0.7851, Acc: 0.8975
+
+Seed 123...
+   Epoch 1: train_loss=0.5358, val_loss=0.4304, val_f1=0.7057
+   Epoch 20: train_loss=0.2656, val_loss=0.2983, val_f1=0.7690
+Test F1: 0.7649, Acc: 0.8917
+
+Seed 456...
+   Epoch 1: train_loss=0.5366, val_loss=0.4114, val_f1=0.6897
+   Epoch 20: train_loss=0.2677, val_loss=0.2804, val_f1=0.7534
+   Epoch 40: train_loss=0.2485, val_loss=0.3458, val_f1=0.7436
+   Epoch 60: train_loss=0.2152, val_loss=0.2357, val_f1=0.7696
+Test F1: 0.7821, Acc: 0.8958
+
+Seed 789...
+   Epoch 1: train_loss=0.5440, val_loss=0.4159, val_f1=0.7066
+   Epoch 20: train_loss=0.2706, val_loss=0.2733, val_f1=0.7429
+   Epoch 40: train_loss=0.2539, val_loss=0.2583, val_f1=0.7506
+   Epoch 60: train_loss=0.2164, val_loss=0.2376, val_f1=0.7712
+Test F1: 0.7847, Acc: 0.8979
+
+Seed 1012...
+   Epoch 1: train_loss=0.5408, val_loss=0.4804, val_f1=0.6789
+   Epoch 20: train_loss=0.2703, val_loss=0.2808, val_f1=0.7680
+   Epoch 40: train_loss=0.2510, val_loss=0.2834, val_f1=0.7757
+Test F1: 0.7732, Acc: 0.8899
+
+Summary:
+        test_f1  test_acc
+count  5.000000  5.000000
+mean   0.777989  0.894561
+std    0.008764  0.003562
+min    0.764889  0.889913
+25%    0.773161  0.891723
+50%    0.782130  0.895807
+75%    0.784682  0.897491
+max    0.785084  0.897870

@@ -1,0 +1,45 @@
+======================================================================
+DATASET BALANCE VERIFICATION
+======================================================================
+
+[1] Loading combined feature matrix...
+   Total rows: 164,821
+
+[2] Class imbalance (by fault type):
+   --------------------------------------------------
+        drift:   29,007 ( 17.6%) ████████
+      payload:   22,360 ( 13.6%) ██████
+         none:   85,622 ( 51.9%) █████████████████████████
+      contact:   12,620 (  7.7%) ███
+     friction:   15,212 (  9.2%) ████
+
+[3] Source split per fault type:
+   -------------------------------------------------------
+source      real_ur5_rtde  simulation_downsampled  Total
+fault_type                                              
+contact                 0                   12620  12620
+drift               17297                   11710  29007
+friction                0                   15212  15212
+none                25575                   60047  85622
+payload              7183                   15177  22360
+
+[4] Drift anomaly check:
+   Drift simulation: 11,710
+   Drift real:       17,297
+   Real > Sim?       ✅ YES
+
+[5] All other fault types (sim vs real):
+   payload: sim=15,177, real=7,183 (sim > real? ✅)
+   friction: sim=15,212, real=0 (sim > real? ✅)
+   contact: sim=12,620, real=0 (sim > real? ✅)
+
+[6] Percentage breakdown by fault type:
+   drift: 17.6%
+   payload: 13.6%
+   none: 51.9%
+   contact: 7.7%
+   friction: 9.2%
+
+======================================================================
+✅ VERIFICATION COMPLETE
+======================================================================

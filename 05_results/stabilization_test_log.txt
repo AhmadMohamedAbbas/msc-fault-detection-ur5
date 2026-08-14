@@ -1,0 +1,143 @@
+======================================================================
+WEIGHTED SAMPLER + STABILIZATION TEST
+======================================================================
+
+[1] Loading data...
+   Sequences: (164821, 125, 30)
+   Split A: train=115776, val=25291, test=23754
+   Label map: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Train: 115776, Val: 25291, Test: 23754
+   Device: cuda
+
+[2] Preparing data with WeightedRandomSampler...
+   Class counts (train): {'contact': 9115, 'drift': 21286, 'friction': 10668, 'none': 59932, 'payload': 14775}
+   Sample weights: {'contact': 0.00010970927043335162, 'drift': 4.69792351780513e-05, 'friction': 9.373828271466067e-05, 'none': 1.668557698725222e-05, 'payload': 6.768189509306261e-05}
+
+======================================================================
+RUNNING EXPERIMENTS (5 seeds per condition)
+======================================================================
+
+==================================================
+Testing: Original (LR=1e-3, no clipping)
+==================================================
+
+   Seed 42...   Epoch 1: train_loss=0.6144, val_loss=0.5401, val_f1=0.7065
+   Epoch 20: train_loss=0.3822, val_loss=0.3512, val_f1=0.7690
+ F1=0.7781, Acc=0.8617
+
+   Seed 123...   Epoch 1: train_loss=0.6320, val_loss=0.5093, val_f1=0.7077
+   Epoch 20: train_loss=0.3840, val_loss=0.3557, val_f1=0.7546
+   Epoch 40: train_loss=0.3833, val_loss=0.3507, val_f1=0.7579
+ F1=0.7768, Acc=0.8566
+
+   Seed 456...   Epoch 1: train_loss=0.6104, val_loss=0.5768, val_f1=0.6888
+   Epoch 20: train_loss=0.3885, val_loss=0.3619, val_f1=0.7478
+ F1=0.7809, Acc=0.8621
+
+   Seed 789...   Epoch 1: train_loss=0.6134, val_loss=0.5328, val_f1=0.6822
+   Epoch 20: train_loss=0.3840, val_loss=0.3509, val_f1=0.7707
+ F1=0.7794, Acc=0.8609
+
+   Seed 1012...   Epoch 1: train_loss=0.6393, val_loss=0.5779, val_f1=0.6696
+   Epoch 20: train_loss=0.3808, val_loss=0.3538, val_f1=0.7256
+ F1=0.7778, Acc=0.8588
+
+   Summary for Original (LR=1e-3, no clipping):
+      Mean F1: 0.7786 ± 0.0014
+      Mean Acc: 0.8600 ± 0.0021
+
+==================================================
+Testing: + Stabilization (LR=5e-4, clipping, cosine annealing)
+==================================================
+
+   Seed 42...   Epoch 1: train_loss=0.6334, val_loss=0.5312, val_f1=0.7014
+   Epoch 20: train_loss=0.3755, val_loss=0.3384, val_f1=0.7700
+   Epoch 40: train_loss=0.3687, val_loss=0.3073, val_f1=0.7777
+   Epoch 60: train_loss=0.3159, val_loss=0.2900, val_f1=0.7840
+ F1=0.8078, Acc=0.8934
+
+   Seed 123...   Epoch 1: train_loss=0.6316, val_loss=0.5277, val_f1=0.6995
+   Epoch 20: train_loss=0.3748, val_loss=0.3492, val_f1=0.7587
+   Epoch 40: train_loss=0.3605, val_loss=0.2936, val_f1=0.7826
+   Epoch 60: train_loss=0.3189, val_loss=0.2909, val_f1=0.7827
+ F1=0.8056, Acc=0.8921
+
+   Seed 456...   Epoch 1: train_loss=0.6363, val_loss=0.5563, val_f1=0.7036
+   Epoch 20: train_loss=0.3823, val_loss=0.3523, val_f1=0.7690
+   Epoch 40: train_loss=0.3698, val_loss=0.2969, val_f1=0.7758
+   Epoch 60: train_loss=0.3197, val_loss=0.2926, val_f1=0.7826
+ F1=0.8081, Acc=0.8932
+
+   Seed 789...   Epoch 1: train_loss=0.6317, val_loss=0.4815, val_f1=0.7043
+   Epoch 20: train_loss=0.3737, val_loss=0.3522, val_f1=0.7574
+   Epoch 40: train_loss=0.3618, val_loss=0.3211, val_f1=0.7778
+ F1=0.8055, Acc=0.8916
+
+   Seed 1012...   Epoch 1: train_loss=0.6244, val_loss=0.5626, val_f1=0.6846
+   Epoch 20: train_loss=0.3828, val_loss=0.3366, val_f1=0.7680
+   Epoch 40: train_loss=0.3622, val_loss=0.3056, val_f1=0.7825
+   Epoch 60: train_loss=0.3180, val_loss=0.2936, val_f1=0.7822
+ F1=0.8063, Acc=0.8922
+
+   Summary for + Stabilization (LR=5e-4, clipping, cosine annealing):
+      Mean F1: 0.8066 ± 0.0011
+      Mean Acc: 0.8925 ± 0.0007
+
+==================================================
+Testing: + Stabilization + WeightedSampler
+==================================================
+
+   Seed 42...   Epoch 1: train_loss=0.6310, val_loss=1.0621, val_f1=0.6243
+   Epoch 20: train_loss=0.4577, val_loss=0.4692, val_f1=0.7618
+   Epoch 40: train_loss=0.4256, val_loss=0.4143, val_f1=0.7662
+   Epoch 60: train_loss=0.3911, val_loss=0.3990, val_f1=0.7809
+ F1=0.8022, Acc=0.8890
+
+   Seed 123...   Epoch 1: train_loss=0.6259, val_loss=1.0431, val_f1=0.6200
+   Epoch 20: train_loss=0.4452, val_loss=0.4767, val_f1=0.7628
+   Epoch 40: train_loss=0.4255, val_loss=0.4434, val_f1=0.7640
+   Epoch 60: train_loss=0.3930, val_loss=0.3975, val_f1=0.7809
+ F1=0.8035, Acc=0.8895
+
+   Seed 456...   Epoch 1: train_loss=0.6355, val_loss=0.9120, val_f1=0.6185
+   Epoch 20: train_loss=0.4447, val_loss=0.4554, val_f1=0.7619
+   Epoch 40: train_loss=0.3966, val_loss=0.4487, val_f1=0.7761
+   Epoch 60: train_loss=0.3676, val_loss=0.4414, val_f1=0.7800
+ F1=0.8012, Acc=0.8886
+
+   Seed 789...   Epoch 1: train_loss=0.6281, val_loss=0.9959, val_f1=0.6311
+   Epoch 20: train_loss=0.4470, val_loss=0.4485, val_f1=0.7601
+   Epoch 40: train_loss=0.4060, val_loss=0.4428, val_f1=0.7700
+   Epoch 60: train_loss=0.3691, val_loss=0.4199, val_f1=0.7799
+ F1=0.8010, Acc=0.8882
+
+   Seed 1012...   Epoch 1: train_loss=0.6198, val_loss=0.8645, val_f1=0.6564
+   Epoch 20: train_loss=0.4491, val_loss=0.4794, val_f1=0.7560
+   Epoch 40: train_loss=0.4212, val_loss=0.4760, val_f1=0.7645
+   Epoch 60: train_loss=0.3837, val_loss=0.4064, val_f1=0.7780
+ F1=0.8019, Acc=0.8884
+
+   Summary for + Stabilization + WeightedSampler:
+      Mean F1: 0.8020 ± 0.0009
+      Mean Acc: 0.8887 ± 0.0004
+
+======================================================================
+SUMMARY COMPARISON (5 seeds each)
+======================================================================
+                                            Condition Mean F1  Std F1 Mean Acc Std Acc
+                      Original (LR=1e-3, no clipping)  0.7786 ±0.0014   0.8600 ±0.0021
++ Stabilization (LR=5e-4, clipping, cosine annealing)  0.8066 ±0.0011   0.8925 ±0.0007
+                    + Stabilization + WeightedSampler  0.8020 ±0.0009   0.8887 ±0.0004
+
+🏆 Winner: + Stabilization (LR=5e-4, clipping, cosine annealing)
+   Mean Macro F1: 0.8066 ± 0.0011
+   Improvement over original (0.775): +0.0316
+
+[5] Saving results...
+   ✅ Per-seed results: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/stabilization_test/per_seed_results.csv
+   ✅ Summary results: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/stabilization_test/summary_results.csv
+   ✅ Winner config: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/stabilization_test/winner_config.txt
+
+======================================================================
+✅ TEST COMPLETE
+======================================================================

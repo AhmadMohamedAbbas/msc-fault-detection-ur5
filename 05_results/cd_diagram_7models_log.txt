@@ -1,0 +1,9 @@
+Friedman: χ²=57.30, p=1.588e-10  (dissertation reports χ²=57.30, p=1.59e-10)
+Ensemble         1.0
+XGBoost          2.0
+Random Forest    3.0
+CNN-LSTM         4.5
+k-NN             4.6
+SVM              6.2
+LSTM-Only        6.7
+Saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/fig_rank_diagram_final_7models.png

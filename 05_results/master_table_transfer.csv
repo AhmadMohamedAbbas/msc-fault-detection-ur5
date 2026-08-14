@@ -1,0 +1,7 @@
+Model,Transfer F1,Std
+XGBoost (No CORAL),0.585,0.0
+XGBoost (With CORAL),0.469,0.0
+CNN-LSTM (No CORAL),0.494,0.031
+CNN-LSTM (With CORAL),0.51,0.027
+Random Forest (No CORAL),0.621,0.0
+Random Forest (With CORAL),0.272,0.0

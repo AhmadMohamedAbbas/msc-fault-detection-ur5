@@ -1,0 +1,16 @@
+cycle,fault_type,severity,length,min_hi,mean_hi,final_hi
+none_mild,none,healthy,155,0.49811873,0.89782244,0.99879783
+none_moderate,none,healthy,155,0.49811873,0.89782244,0.99879783
+none_severe,none,healthy,155,0.49811873,0.89782244,0.99879783
+payload_mild,payload,mild,75,1.7267352e-05,0.048066493,0.007965689
+payload_moderate,payload,moderate,76,2.080385e-06,0.029840294,0.0028604788
+payload_severe,payload,severe,76,2.4650503e-06,0.025617355,2.6472879e-05
+friction_mild,friction,mild,75,0.00016885178,0.25756243,0.1211141
+friction_moderate,friction,moderate,76,0.00018511024,0.26265445,0.17114942
+friction_severe,friction,severe,76,0.00033683068,0.25389633,0.01006021
+contact_mild,contact,mild,75,2.1546173e-05,0.21849844,0.0074885422
+contact_moderate,contact,moderate,76,1.1752321e-05,0.07947791,0.14850828
+contact_severe,contact,severe,37,3.335686e-06,0.21247457,2.5843783e-05
+drift_mild,drift,mild,68,5.5815167e-06,0.18526262,0.10392123
+drift_moderate,drift,moderate,59,8.114215e-07,0.09669822,0.062773034
+drift_severe,drift,severe,48,5.222526e-07,0.044053853,0.15177025

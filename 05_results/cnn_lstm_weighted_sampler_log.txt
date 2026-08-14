@@ -1,0 +1,47 @@
+======================================================================
+CNN-LSTM TRAINING WITH WEIGHTED SAMPLER
+======================================================================
+✅ Loaded sequences: (164821, 125, 30)
+✅ Loaded Split A: train=115776, val=25291, test=23754
+✅ Loaded label map: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Using device: cuda
+
+[1] Creating data loaders with WeightedRandomSampler...
+   Class counts (train): {'contact': 9115, 'drift': 21286, 'friction': 10668, 'none': 59932, 'payload': 14775}
+   Class weights: {'contact': 0.00010970927043335162, 'drift': 4.69792351780513e-05, 'friction': 9.373828271466067e-05, 'none': 1.668557698725222e-05, 'payload': 6.768189509306261e-05}
+   Train batches: 1809
+   Val batches:   396
+   Test batches:  186
+
+[2] Training CNN-LSTM with Weighted Sampler...
+   Model parameters: 121,989
+   Epoch 0: train_loss=0.5925, val_loss=0.5186
+   Epoch 10: train_loss=0.3860, val_loss=0.3596
+   Early stopping at epoch 19
+✅ Best model saved to: /home/ahmad/Projects/msc-fault-detection-ur5/04_models/cnn_lstm_weighted_corrected.pt
+
+[3] Evaluating on test set...
+
+✅ Results:
+   Macro F1: 0.7816
+   Accuracy: 0.8729
+
+Classification Report:
+              precision    recall  f1-score   support
+
+     contact       0.49      0.62      0.55      1696
+       drift       1.00      0.97      0.99      4317
+    friction       0.54      0.51      0.52      2124
+        none       0.95      0.91      0.93     11622
+     payload       0.89      0.95      0.92      3995
+
+    accuracy                           0.87     23754
+   macro avg       0.77      0.79      0.78     23754
+weighted avg       0.88      0.87      0.88     23754
+
+✅ Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/cnn_lstm_weighted_results.csv
+
+======================================================================
+✅ TRAINING COMPLETE
+   - WeightedRandomSampler applied (sequence-data equivalent of SMOTE)
+   - Compare with original CNN-LSTM: 0.775

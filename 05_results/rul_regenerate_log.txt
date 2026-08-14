@@ -1,0 +1,48 @@
+Using device: cuda
+======================================================================
+REGENERATING RUL FIGURE WITH LATEST DATA
+======================================================================
+
+[1] Loading Health Index sequences...
+   Loaded 15 HI sequences
+
+[2] Building synthetic degradation trajectories...
+   Built 4 trajectories
+
+[3] Splitting by trajectory (Leakage-safe)...
+   Train faults: ['payload', 'friction', 'contact']
+   Test faults:  ['drift']
+   Train sequences: 465
+   Val sequences:   117
+   Test sequences:  155
+
+[4] Training RUL LSTM...
+   Best validation loss: 0.045087
+
+[5] Evaluating on unseen test trajectory...
+
+   RMSE: 0.2451
+   MAE:  0.2146
+
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul_synthetic/rul_synthetic_results_final.csv
+
+[6] Generating figure...
+   ✅ Figure saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul_synthetic/fig_rul_synthetic_results_final.png
+
+======================================================================
+SUMMARY
+======================================================================
+   RMSE: 0.2451
+   MAE:  0.2146
+   Test Fault Type: drift
+   Test Samples: 155
+   Figure: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/rul_synthetic/fig_rul_synthetic_results_final.png
+
+======================================================================
+✅ RUL FIGURE REGENERATION COMPLETE
+======================================================================
+
+📝 Update your dissertation:
+   - RMSE: 0.2451 (was 0.291)
+   - MAE:  0.2146 (was 0.247)
+   - Update Section 4.7 and Section 5.3 with these numbers.

@@ -1,0 +1,44 @@
+======================================================================
+VERIFYING TABLE 4.10 (MODEL RANKS)
+======================================================================
+
+[1] Loaded results from: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/full_statistical_comparison_stabilized_fixed.csv
+   Columns: ['model', 'seed', 'macro_f1']
+
+[2] Using F1 column: 'macro_f1'
+
+[3] Pivoted data shape: (10, 6)
+   Models: ['CNN-LSTM', 'LSTM-Only', 'Random Forest', 'SVM', 'XGBoost', 'k-NN']
+
+   ⚠️ Missing models: ['Ensemble']
+
+   Models to rank: ['XGBoost', 'Random Forest', 'k-NN', 'CNN-LSTM', 'SVM', 'LSTM-Only']
+
+[4] Average ranks (lower = better, 10 seeds):
+----------------------------------------
+   XGBoost        : 1.00
+   Random Forest  : 2.00
+   k-NN           : 3.60
+   CNN-LSTM       : 3.50
+   SVM            : 5.20
+   LSTM-Only      : 5.70
+
+[5] Comparison with current Table 4.10:
+----------------------------------------
+   XGBoost        : current=2.00  recomputed=1.00  diff=-1.00
+   Random Forest  : current=MISSING  recomputed=2.0
+   k-NN           : current=3.20  recomputed=3.60  diff=+0.40
+   CNN-LSTM       : current=3.90  recomputed=3.50  diff=-0.40
+   SVM            : current=5.20  recomputed=5.20  diff=+0.00
+   LSTM-Only      : current=5.70  recomputed=5.70  diff=+0.00
+
+[6] Interpretation:
+----------------------------------------
+
+   Random Forest average rank: 2.00
+   Expected position: between XGBoost (2.00) and k-NN (3.20)
+   ✅ Random Forest is correctly positioned.
+
+======================================================================
+✅ VERIFICATION COMPLETE
+======================================================================

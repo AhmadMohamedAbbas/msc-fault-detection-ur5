@@ -1,0 +1,57 @@
+
+[1] Loading data...
+   Train: 115776, Val: 25291, Test: 23754
+   Classes: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+   Train normal: 59932, fault: 55844
+   Test normal:  11622, fault: 12132
+
+[2] Training Autoencoder...
+
+   Training on normal data only...
+   Training samples (normal only): 59932
+      Epoch 0: train_loss=0.589303, val_loss=0.877036
+      Epoch 20: train_loss=0.138109, val_loss=0.646813
+      Epoch 40: train_loss=0.123244, val_loss=0.661029
+
+[3] Computing reconstruction errors...
+   Val errors: 25291, Test errors: 23754
+   Val error stats: min=0.028422, max=2.649558, mean=0.333658
+
+   Optimal threshold: 0.029812
+   AUC-ROC: 0.1941
+
+   Binary F1 (Youden threshold): 0.6565
+   Best F1 (PR curve): 0.6571
+
+   Normal errors: mean=0.182981, std=0.083089
+   Fault errors:  mean=0.576133, std=0.423158
+
+[4] Saving results...
+   ✅ Results saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/autoencoder_binary_f1.csv
+
+======================================================================
+SUMMARY
+======================================================================
+   AUC-ROC:                     0.1941
+   Binary F1 (Youden threshold): 0.6565
+   Best F1 (PR curve):          0.6571
+   Optimal threshold:           0.029812
+
+======================================================================
+INTERPRETATION
+======================================================================
+
+The Autoencoder achieves:
+- AUC-ROC: 0.1941 → Poor discriminative ability
+- Binary F1 at Youden threshold: 0.6565
+- This means when the threshold is optimised to balance precision and recall,
+  the Autoencoder achieves an F1 score of 0.6565 for binary fault detection.
+
+Reconstruction error distributions:
+- Normal windows: mean=0.182981, std=0.083089
+- Fault windows:  mean=0.576133, std=0.423158
+
+✅ Reasonable error scales
+
+
+✅ AUTOENCODER F1 CALCULATION COMPLETE

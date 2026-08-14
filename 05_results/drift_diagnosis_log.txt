@@ -1,0 +1,44 @@
+======================================================================
+DIAGNOSING DRIFT INVERSION
+======================================================================
+
+[1] Loading combined feature matrix...
+   Total rows: 164,821
+
+[2] Filtering to drift fault type...
+   Drift windows: 29,007
+
+[3] Checking for file/cycle identifier column...
+   ✅ Found identifier column: 'source_file'
+
+[4] Analysing drift windows per file by source...
+
+                        n_windows  n_files  windows_per_file
+source                                                      
+real_ur5_rtde               17297      201         86.054726
+simulation_downsampled      11710      201         58.258706
+
+[5] Interpretation:
+
+   Simulation drift: 11710 windows, 201 files, 58.3 windows/file
+   Real drift:       17297 windows, 201 files, 86.1 windows/file
+
+   ⚠️ Mixed/uncertain pattern — inspect numbers manually
+
+[6] Comparison with Table 4.2 expectations...
+   Table 4.2 expects 201 simulation drift files (67 × 3 severities)
+   Actual simulation drift files: 201
+   Difference: 0 (0)
+
+======================================================================
+SUMMARY
+======================================================================
+
+Drift windows: 29,007
+- Simulation: 11,710 (201 files, 58.3 windows/file)
+- Real:       17,297 (201 files, 86.1 windows/file)
+
+Explanation: uncertain
+
+======================================================================
+✅ DIAGNOSIS COMPLETE

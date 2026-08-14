@@ -1,0 +1,101 @@
+Using device: cuda
+
+[1] Loading test data (EXACTLY as in training)...
+   Split keys: ['X_train', 'y_train', 'X_val', 'y_val', 'X_test', 'y_test', 'idx_train', 'idx_val', 'idx_test']
+   Features shape: (23754, 144)
+   Sequences shape: (23754, 125, 30)
+   Labels: 23754
+   Classes: ['contact', 'drift', 'friction', 'none', 'payload']
+   Label encoding: {'contact': 0, 'drift': 1, 'friction': 2, 'none': 3, 'payload': 4}
+
+[2] Loading scaler...
+   ✅ Loaded scaler from /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/ml_ready/scaler_splitA_corrected.joblib
+
+[3] Loading XGBoost model...
+   ✅ Loaded XGBoost model
+   XGBoost F1: 0.8444
+
+[4] Loading CNN-LSTM models...
+   Seed 0: loaded
+   Seed 1: loaded
+   Seed 2: loaded
+   Seed 3: loaded
+   Seed 4: loaded
+   Seed 5: loaded
+   Seed 6: loaded
+   Seed 7: loaded
+   Seed 8: loaded
+   Seed 9: loaded
+
+[5] Computing ensemble predictions...
+
+Seed 0:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.7960
+   Ensemble:   0.8483 (improvement: +0.0040)
+
+Seed 1:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.7821
+   Ensemble:   0.8498 (improvement: +0.0055)
+
+Seed 2:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.8020
+   Ensemble:   0.8489 (improvement: +0.0045)
+
+Seed 3:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.8054
+   Ensemble:   0.8474 (improvement: +0.0030)
+
+Seed 4:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.7978
+   Ensemble:   0.8482 (improvement: +0.0039)
+
+Seed 5:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.8005
+   Ensemble:   0.8479 (improvement: +0.0036)
+
+Seed 6:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.8001
+   Ensemble:   0.8480 (improvement: +0.0036)
+
+Seed 7:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.8005
+   Ensemble:   0.8477 (improvement: +0.0033)
+
+Seed 8:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.7980
+   Ensemble:   0.8462 (improvement: +0.0018)
+
+Seed 9:
+   XGBoost:    0.8444
+   CNN-LSTM:   0.7955
+   Ensemble:   0.8477 (improvement: +0.0034)
+
+======================================================================
+ENSEMBLE VALIDATION SUMMARY
+======================================================================
+
+XGBoost mean:      0.8444 ± 0.0000
+CNN-LSTM mean:     0.7978 ± 0.0059
+Ensemble mean:     0.8480 ± 0.0009
+Mean improvement:  +0.0037
+
+Ensemble beats XGBoost in 10/10 seeds
+Wilcoxon test: W=55.0, p=0.00098
+
+======================================================================
+FLAGSHIP MODEL DECISION
+======================================================================
+✅ ENSEMBLE is the flagship model!
+
+   → FLAGSHIP: Ensemble
+
+✅ Results saved.

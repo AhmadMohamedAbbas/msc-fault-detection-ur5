@@ -1,0 +1,54 @@
+Using device: cuda
+Loading data...
+Train: 115776, Val: 25291, Test: 23754
+
+======================================================================
+QUICK TEST: ARCHITECTURAL COMPARISON
+======================================================================
+
+==================================================
+Testing: Baseline (LSTM+Fusion)
+==================================================
+Epoch 5: train_loss=0.2652, val_loss=0.2629, val_f1=0.6844
+Epoch 10: train_loss=0.2500, val_loss=0.2518, val_f1=0.7362
+Epoch 15: train_loss=0.2442, val_loss=0.2595, val_f1=0.6974
+Epoch 20: train_loss=0.2422, val_loss=0.2469, val_f1=0.7511
+Epoch 25: train_loss=0.2396, val_loss=0.2442, val_f1=0.7572
+Epoch 30: train_loss=0.2371, val_loss=0.2478, val_f1=0.7497
+Test Macro F1: 0.7666, Test Accuracy: 0.8439
+
+==================================================
+Testing: + Stat Pooling
+==================================================
+Epoch 5: train_loss=0.2547, val_loss=0.2655, val_f1=0.7166
+Epoch 10: train_loss=0.2586, val_loss=0.2700, val_f1=0.7339
+Epoch 15: train_loss=0.2487, val_loss=0.2557, val_f1=0.7201
+Epoch 20: train_loss=0.2450, val_loss=0.2545, val_f1=0.7551
+Epoch 25: train_loss=0.2425, val_loss=0.2568, val_f1=0.7502
+Epoch 30: train_loss=0.2402, val_loss=0.2530, val_f1=0.7577
+Test Macro F1: 0.7793, Test Accuracy: 0.8594
+
+==================================================
+Testing: + Stat Pool + TCN
+==================================================
+Epoch 5: train_loss=0.2621, val_loss=0.2618, val_f1=0.7383
+Epoch 10: train_loss=0.2522, val_loss=0.2557, val_f1=0.7452
+Epoch 15: train_loss=0.2494, val_loss=0.2544, val_f1=0.7469
+Epoch 20: train_loss=0.2471, val_loss=0.2537, val_f1=0.7498
+Epoch 25: train_loss=0.2472, val_loss=0.2810, val_f1=0.7456
+Epoch 30: train_loss=0.2439, val_loss=0.2490, val_f1=0.7506
+Test Macro F1: 0.7699, Test Accuracy: 0.8490
+
+======================================================================
+SUMMARY
+======================================================================
+                 Model   Val F1  Test F1  Test Acc
+Baseline (LSTM+Fusion) 0.758272 0.766575  0.843942
+        + Stat Pooling 0.757702 0.779298  0.859392
+     + Stat Pool + TCN 0.756062 0.769947  0.849036
+
+Results saved to: /home/ahmad/Projects/msc-fault-detection-ur5/05_results/architectural_test_results.csv
+
+======================================================================
+TEST COMPLETE
+======================================================================

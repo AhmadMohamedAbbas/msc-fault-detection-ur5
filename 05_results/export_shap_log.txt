@@ -1,0 +1,22 @@
+======================================================================
+EXPORTING SHAP TOP-20 FEATURES TO CSV
+======================================================================
+
+[1] Loading feature names...
+
+[2] Loading XGBoost SHAP values...
+
+[3] Saving to CSV...
+   ✅ XGBoost SHAP top-20 saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/shap_analysis/shap_top20_xgboost.csv
+   ✅ CNN-LSTM SHAP top-20 saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/shap_analysis/shap_top20_cnn_lstm.csv
+
+[4] Verification:
+   XGBoost SHAP top-20: 20 features
+   CNN-LSTM SHAP top-20: 20 features
+
+   Tracking error in XGBoost SHAP top-20: 10/20
+   Tracking error in CNN-LSTM SHAP top-20: 14/20
+
+======================================================================
+✅ SHAP EXPORT COMPLETE
+======================================================================

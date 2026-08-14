@@ -1,0 +1,41 @@
+======================================================================
+REGENERATING t-SNE PLOT
+======================================================================
+
+[1] Loading features from: /home/ahmad/Projects/msc-fault-detection-ur5/02_data/combined/features/combined_feature_matrix_144_corrected.parquet
+   Total features: 144
+   Sources: <ArrowStringArray>
+['real_ur5_rtde', 'simulation_downsampled']
+Length: 2, dtype: str
+
+[2] Balanced sampling (up to 1000 per class)...
+
+   Sample counts by class and source:
+fault_type  source_label 
+contact     simulation       1000
+drift       real_ur5_rtde     600
+            simulation        400
+friction    simulation       1000
+none        real_ur5_rtde     293
+            simulation        707
+payload     real_ur5_rtde     334
+            simulation        666
+dtype: int64
+
+[3] Standardizing features...
+   Standardized matrix shape: (5000, 144)
+
+[4] Running t-SNE (this may take a minute)...
+   t-SNE complete!
+
+[5] Generating figure...
+   ✅ Figure saved to /home/ahmad/Projects/msc-fault-detection-ur5/05_results/fig_tsne_combined_144_corrected.png
+   ✅ Embedded data saved to 05_results/tsne_embedded_data.csv
+
+======================================================================
+✅ t-SNE REGENERATION COMPLETE
+======================================================================
+
+Note: Check the right-hand panel carefully.
+  - If sim and real overlap → good cross-domain transfer
+  - If they are separated → domain gap exists (report honestly)
