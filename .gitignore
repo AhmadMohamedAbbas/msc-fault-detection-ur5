@@ -49,3 +49,5 @@ __pycache__/
 # ============================================================
 environment.yml
 04_models/**/*.pt
+04_models/**/*.pt
+05_results/tensorboard/
