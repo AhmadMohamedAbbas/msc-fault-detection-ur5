@@ -48,3 +48,4 @@ __pycache__/
 # ENVIRONMENT (you don't use conda)
 # ============================================================
 environment.yml
+04_models/**/*.pt
